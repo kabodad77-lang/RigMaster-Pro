@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>RigMaster Pro - دليل الدعم الفني للمطورين</title>
+<style>
+body{font-family:'Cairo',sans-serif;max-width:900px;margin:40px auto;padding:20px;line-height:2;background:#f8fafc;color:#1e293b}
+h1{color:#0891b2;border-bottom:3px solid #0891b2;padding-bottom:10px}
+h2{color:#0f172a;margin-top:30px;border-right:4px solid #0891b2;padding-right:12px}
+h3{color:#334155}
+.code{background:#1e293b;color:#e2e8f0;padding:15px;border-radius:8px;direction:ltr;text-align:left;overflow-x:auto;font-family:monospace;margin:15px 0}
+.tip{background:#e0f2fe;border-right:4px solid #0891b2;padding:12px;margin:15px 0;border-radius:8px}
+.warning{background:#fef3c7;border-right:4px solid #f59e0b;padding:12px;margin:15px 0;border-radius:8px}
+.danger{background:#fee2e2;border-right:4px solid #ef4444;padding:12px;margin:15px 0;border-radius:8px}
+img-placeholder{display:block;width:100%;height:200px;background:#e2e8f0;border:2px dashed #94a3b8;border-radius:12px;margin:15px 0;display:flex;align-items:center;justify-content:center;color:#64748b}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{border:1px solid #cbd5e1;padding:10px;text-align:right}
+th{background:#f1f5f9;font-weight:700}
+</style>
+</head>
+<body>
+<h1>🔧 دليل الدعم الفني - RigMaster Pro V3.2</h1>
+<p><strong>للمطورين والفنيين المسؤولين عن التخصيص للعملاء</strong></p>
+
+<h2>1. هيكل الملفات</h2>
+<table>
+<tr><th>الملف</th><th>الوظيفة</th><th>الحجم التقريبي</th></tr>
+<tr><td>RigMaster_Pro_V3.2.html</td><td>الملف الرئيسي (Single Page Application)</td><td>~140KB</td></tr>
+<tr><td>01_User_Manual.html</td><td>دليل المستخدم النهائي</td><td>~25KB</td></tr>
+<tr><td>02_Support_Guide.html</td><td>دليل الدعم الفني (هذا الملف)</td><td>~30KB</td></tr>
+<tr><td>03_Technical_Marketing.html</td><td>الدليل الفني والتسويقي</td><td>~35KB</td></tr>
+</table>
+
+<h2>2. التخصيص للعميل (White-Labeling)</h2>
+<p>يمكن تخصيص المنظومة بالكامل لكل عميل دون تعديل الكود الأساسي:</p>
+
+<div class="tip">
+<strong>💡 الخطوة 1:</strong> إعداد الشركة في شاشة البداية تلقائياً يُخزن في localStorage.
+</div>
+
+<h3>2.1 تغيير الألوان الرئيسية</h3>
+<p>في صفحة الإعدادات (Settings)، يمكن للعميل اختيار لون من 4 ألوان جاهزة:</p>
+<div class="code">
+// الألوان المتاحة (CSS Variables):
+--primary: #00d4ff;  // Cyan (افتراضي)
+--primary: #ff3b30;  // Red
+--primary: #ffab00;  // Amber
+--primary: #b388ff;  // Purple
+</div>
+
+<h3>2.2 تعديل الشعار والهوية</h3>
+<div class="code">
+// تعديل اسم الشركة في الهيدر:
+document.getElementById('headerCompany').textContent = 'Client Name';
+
+// تعديل معرف المنصة:
+document.getElementById('headerRig').textContent = 'RIG-XXX';
+</div>
+
+<h3>2.3 إضافة أقسام جديدة</h3>
+<p>لإضافة قسم جديد في شاشة الإعداد (مثل قسم IT أو Security):</p>
+<div class="code">
+// في نموذج الإعداد، أضف حقل إدخال جديد:
+&lt;div&gt;
+  &lt;label&gt;قسم IT&lt;/label&gt;
+  &lt;input type="tel" id="phoneIT" placeholder="0021891xxxxxxx"&gt;
+&lt;/div&gt;
+
+// في دالة completeSetup، أضف:
+phones: {
+  ...existingPhones,
+  it: document.getElementById('phoneIT').value
+}
+</div>
+
+<h2>3. قاعدة البيانات المحلية (LocalDB)</h2>
+<p>تُستخدم localStorage كمحاكاة لـ IndexedDB. الجداول:</p>
+<table>
+<tr><th>الجدول</th><th>المفتاح في localStorage</th><th>البيانات</th></tr>
+<tr><td>Setup</td><td>rigmaster_setup</td><td>بيانات الشركة، الأرقام، الإعدادات</td></tr>
+<tr><td>Diagnoses</td><td>rigmaster_diagnoses</td><td>سجل التشخيصات (صورة، نوع العطل، الثقة)</td></tr>
+<tr><td>Reports</td><td>rigmaster_reports</td><td>التقارير المنشأة (PDF metadata)</td></tr>
+<tr><td>Inventory</td><td>rigmaster_inventory</td><td>المخزون والقطع</td></tr>
+</table>
+
+<h3>3.1 استخراج البيانات للعميل</h3>
+<div class="code">
+// استخراج جميع التشخيصات:
+const diagnoses = JSON.parse(localStorage.getItem('rigmaster_diagnoses'));
+console.log(diagnoses);
+
+// تصدير كـ JSON:
+const dataStr = JSON.stringify(diagnoses, null, 2);
+const blob = new Blob([dataStr], {type: 'application/json'});
+const url = URL.createObjectURL(blob);
+// ثم حمل الملف...
+</div>
+
+<h3>3.2 مسح البيانات (Reset)</h3>
+<div class="code">
+// حذف كل البيانات (لإعادة الإعداد):
+localStorage.removeItem('rigmaster_setup');
+localStorage.removeItem('rigmaster_diagnoses');
+localStorage.removeItem('rigmaster_reports');
+localStorage.removeItem('rigmaster_inventory');
+location.reload();
+</div>
+
+<h2>4. ربط المنظومة بالعميل (Deployment)</h2>
+
+<h3>4.1 الطريقة 1: ملف HTML محلي</h3>
+<ul>
+<li>انسخ الملف RigMaster_Pro_V3.2.html على تابلت صناعي ( rugged tablet ).</li>
+<li>افتحه مباشرة في المتصفح.</li>
+<li>لا يحتاج خادم (Serverless).</li>
+</ul>
+
+<h3>4.2 الطريقة 2: استضافة ويب</h3>
+<div class="code">
+// رفع الملف على أي استضافة ويب (Netlify, Vercel, GitHub Pages):
+// 1. أنشئ مستودع GitHub
+// 2. ارفع الملف
+// 3. فعل GitHub Pages
+// 4. أرسل الرابط للعميل
+
+// أو استخدم Netlify Drop (سحب وإفلات):
+// https://app.netlify.com/drop
+</div>
+
+<h3>4.3 الطريقة 3: تطبيق PWA (Progressive Web App)</h3>
+<p>لتحويله لتطبيق يُثبت على الجوال/التابلت:</p>
+<div class="code">
+// أضف manifest.json:
+{
+  "name": "RigMaster Pro - ClientName",
+  "short_name": "RigMaster",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#00d4ff",
+  "icons": [...]
+}
+
+// أضف Service Worker (sw.js) للعمل Offline الكامل.
+</div>
+
+<h2>5. تعديل اللغات</h2>
+<p>المنظومة تدعم العربية والإنجليزية. لإضافة لغة ثالثة (مثل الفرنسية):</p>
+<div class="code">
+// في كائن translations، أضف:
+fr: {
+  dashboard: "Tableau de bord",
+  ai_diagnosis: "Diagnostic AI",
+  // ...
+}
+
+// ثم أضف زر في شاشة البداية:
+&lt;button onclick="app.setLang('fr')"&gt;Français&lt;/button&gt;
+</div>
+
+<h2>6. تخصيص التقارير</h2>
+<p>التقارير تستخدم CSS للطباعة (@media print). لتغيير الهيدر:</p>
+<div class="code">
+// في قسم CSS:
+@media print {
+  .report-header::before {
+    content: "Client Logo Here";
+  }
+}
+</div>
+
+<h2>7. ربط IoT Sensors (متقدم)</h2>
+<p>لربط مستشعرات حقيقية بدلاً من المحاكاة:</p>
+<div class="code">
+// استبدل دالة simulateCapture() بـ:
+async function readSensors() {
+  const response = await fetch('http://sensor-api.local/read');
+  const data = await response.json();
+  // data.temperature, data.pressure, data.vibration
+  updateDashboard(data);
+}
+</div>
+
+<h2>8. تحديثات OTA (Over-The-Air)</h2>
+<p>لإرسال تحديث للعملاء:</p>
+<ol>
+<li>عدّل الملف HTML.</li>
+<li>ارفعه على نفس الرابط.</li>
+<li>أبلغ العميل بإعادة تحميل الصفحة (Ctrl+F5).</li>
+</ol>
+
+<div class="warning">
+<strong>⚠️ ملاحظة أمان:</strong> لا تُخزن كلمات المرور في localStorage. استخدم OAuth 2.0 أو JWT للمصادقة الحقيقية.
+</div>
+
+<h2>9. قائمة مرجعية للتخصيص السريع</h2>
+<table>
+<tr><th>المهمة</th><th>الوقت</th><th>الملف/القسم</th></tr>
+<tr><td>تغيير اسم الشركة</td><td>1 دقيقة</td><td>Settings → Company Name</td></tr>
+<tr><td>تغيير اللون</td><td>30 ثانية</td><td>Settings → Brand Color</td></tr>
+<tr><td>إضافة رقم قسم جديد</td><td>5 دقائق</td><td>loginScreen → HTML + JS</td></tr>
+<tr><td>إضافة لغة جديدة</td><td>30 دقيقة</td><td>translations object</td></tr>
+<tr><td>ربط IoT حقيقي</td><td>2-4 ساعات</td><td>simulateCapture() → API</td></tr>
+<tr><td>تخصيص تقرير PDF</td><td>1 ساعة</td><td>reportModal + CSS print</td></tr>
+</table>
+
+<h2>10. الدعم والتواصل</h2>
+<p><strong>البريد:</strong> kabodad77@gmail.com<br>
+<strong>الهاتف:</strong> 00218917674944<br>
+<strong>ملاحظة:</strong> هذا الدليل مخصص للفنيين المسؤولين عن التخصيص. لا تعطِ هذا الملف للمستخدم النهائي.</p>
+
+<p style="text-align:center;margin-top:40px;color:#64748b">© 2026 Black & White. Internal Use Only.</p>
+</body>
+</html>

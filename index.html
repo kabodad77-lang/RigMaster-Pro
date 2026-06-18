@@ -1,0 +1,2191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>RigMaster Pro V3.2 | Outdoor-Ready Drilling Intelligence</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: '#00d4ff', secondary: '#00e5ff', dark: '#0a0a0a', darker: '#000000',
+        surface: '#1a1a2e', surfaceLight: '#2d2d44', accent: '#ff9500', danger: '#ff3b30',
+        success: '#00c853', warning: '#ffab00', info: '#2979ff', purple: '#b388ff'
+      },
+      fontFamily: { ar: ['Cairo','sans-serif'], en: ['Inter','sans-serif'] }
+    }
+  }
+}
+</script>
+<style>
+*{font-family:'Cairo','Inter',sans-serif;box-sizing:border-box}
+body{background:#000;color:#fff;overflow-x:hidden;}
+.glass{background:rgba(26,26,46,0.85);backdrop-filter:blur(14px);border:2px solid rgba(0,212,255,0.4);}
+.glass-strong{background:rgba(10,10,10,0.95);backdrop-filter:blur(18px);border:2px solid rgba(0,212,255,0.5);}
+.neon-border{box-shadow:0 0 20px rgba(0,212,255,0.4),inset 0 0 20px rgba(0,212,255,0.15);}
+.neon-text{text-shadow:0 0 15px rgba(0,212,255,0.7);}
+.scan-line{position:absolute;width:100%;height:3px;background:linear-gradient(90deg,transparent,#00d4ff,transparent);animation:scan 2.2s linear infinite;z-index:10}
+@keyframes scan{0%{top:0}100%{top:100%}}
+.pulse-ring{animation:pulse-ring 2.2s cubic-bezier(0.215,0.61,0.355,1) infinite}
+@keyframes pulse-ring{0%{transform:scale(0.95);box-shadow:0 0 0 0 rgba(0,212,255,0.7)}70%{transform:scale(1);box-shadow:0 0 0 25px rgba(0,212,255,0)}100%{transform:scale(0.95);box-shadow:0 0 0 0 rgba(0,212,255,0)}}
+.fade-in{animation:fadeIn 0.45s ease-out}
+@keyframes fadeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.slide-in{animation:slideIn 0.35s ease-out}
+@keyframes slideIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
+.progress-bar{transition:width 0.6s cubic-bezier(0.4,0,0.2,1)}
+.thermal-gradient{background:linear-gradient(135deg,#0a0a0a 0%,#1a1a2e 50%,#0d1b2a 100%)}
+.grid-bg{background-image:radial-gradient(circle at 1px 1px,rgba(0,212,255,0.2) 1px,transparent 0);background-size:22px 22px}
+.hide-scrollbar::-webkit-scrollbar{display:none}
+.hide-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
+.btn-primary{background:linear-gradient(135deg,#0099cc,#00d4ff);transition:all 0.3s;position:relative;overflow:hidden;font-weight:800;letter-spacing:0.5px}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px -6px rgba(0,212,255,0.5)}
+.btn-danger{background:linear-gradient(135deg,#cc0000,#ff3b30);transition:all 0.3s;font-weight:800}
+.btn-danger:hover{transform:translateY(-2px);box-shadow:0 12px 28px -6px rgba(255,59,48,0.5)}
+.status-dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.status-online{background:#00c853;box-shadow:0 0 12px #00c853}
+.status-offline{background:#ff3b30;box-shadow:0 0 12px #ff3b30}
+.module-card{transition:all 0.3s;cursor:pointer}
+.module-card:hover{transform:translateY(-6px);border-color:rgba(0,212,255,0.6);box-shadow:0 10px 30px -8px rgba(0,212,255,0.3)}
+.part-item{transition:all 0.2s}
+.part-item:hover{background:rgba(0,212,255,0.15);transform:translateX(4px)}
+input,textarea,select{background:rgba(10,10,10,0.9)!important;border:2px solid rgba(0,212,255,0.4)!important;color:#fff!important;border-radius:0.5rem!important;font-size:1rem!important}
+input:focus,textarea:focus,select:focus{border-color:#00d4ff!important;box-shadow:0 0 0 4px rgba(0,212,255,0.25)!important;outline:none!important}
+.chat-bubble{max-width:82%;padding:14px 18px;border-radius:18px;margin-bottom:8px;font-size:1rem;font-weight:500}
+.chat-user{background:rgba(0,212,255,0.2);border:2px solid rgba(0,212,255,0.4);align-self:flex-end;border-bottom-right-radius:4px}
+.chat-ai{background:rgba(26,26,46,0.9);border:2px solid rgba(255,255,255,0.2);align-self:flex-start;border-bottom-left-radius:4px}
+.severity-critical{border-right:5px solid #ff3b30}
+.severity-warning{border-right:5px solid #ffab00}
+.severity-low{border-right:5px solid #00c853}
+.loader{border:3px solid rgba(0,212,255,0.2);border-top:3px solid #00d4ff;border-radius:50%;width:40px;height:40px;animation:spin 1s linear infinite}
+@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+.ripple{position:relative;overflow:hidden}
+.ripple::after{content:'';position:absolute;width:100%;height:100%;top:0;left:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,255,255,0.3) 10%,transparent 10.01%);background-repeat:no-repeat;background-position:50%;transform:scale(10,10);opacity:0;transition:transform 0.5s,opacity 1s}
+.ripple:active::after{transform:scale(0,0);opacity:0.3;transition:0s}
+.ar-overlay{position:absolute;pointer-events:none;mix-blend-mode:screen}
+.sensor-pulse{animation:sensorPulse 2s infinite}
+@keyframes sensorPulse{0%,100%{opacity:0.5}50%{opacity:1}}
+.sos-blink{animation:sosBlink 1s infinite}
+@keyframes sosBlink{0%,100%{opacity:1}50%{opacity:0.3}}
+.twin-3d{transform-style:preserve-3d;perspective:800px}
+.twin-rotate{animation:twinRotate 12s linear infinite}
+@keyframes twinRotate{0%{transform:rotateY(0deg)}100%{transform:rotateY(360deg)}}
+.weather-card{transition:all 0.3s}
+.weather-card:hover{transform:scale(1.02)}
+.blockchain-hash{font-family:'Courier New',monospace;font-size:0.75rem;opacity:0.8}
+/* OUTDOOR HIGH CONTRAST MODE */
+.outdoor-mode .glass,.outdoor-mode .glass-strong{background:rgba(0,0,0,0.95)!important;border:2px solid #00d4ff!important}
+.outdoor-mode input,.outdoor-mode select,.outdoor-mode textarea{background:#000!important;border:2px solid #00d4ff!important;color:#fff!important;font-size:1.1rem!important}
+.outdoor-mode .text-surfaceLight{color:#aaa!important}
+.outdoor-mode .severity-critical,.outdoor-mode .severity-warning,.outdoor-mode .severity-low{background:rgba(0,0,0,0.8)!important}
+@media print {
+  body{background:#fff!important;color:#000!important}
+  .no-print{display:none!important}
+  .glass,.glass-strong{background:#fff!important;border:1px solid #333!important;box-shadow:none!important;color:#000!important}
+  header,aside,nav,.sos-blink{display:none!important}
+  main{overflow:visible!important}
+}
+</style>
+</head>
+<body class="font-ar grid-bg min-h-screen outdoor-mode">
+
+<!-- SPLASH -->
+<div id="splashScreen" class="fixed inset-0 z-[60] flex flex-col items-center justify-center bg-black">
+  <div class="pulse-ring rounded-full p-10 mb-8">
+    <div class="w-28 h-28 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center shadow-2xl shadow-primary/50">
+      <i class="fas fa-oil-well text-5xl text-white"></i>
+    </div>
+  </div>
+  <h1 class="text-5xl font-black mb-3 neon-text tracking-tight">RigMaster Pro</h1>
+  <p class="text-gray-400 text-xl mb-10 font-light">V3.2 | Outdoor-Ready Drilling Intelligence</p>
+  <div class="flex gap-4">
+    <button onclick="app.setLang('ar')" class="px-8 py-4 rounded-xl bg-primary text-black font-black text-lg hover:shadow-xl hover:shadow-primary/50 transition ripple">العربية</button>
+    <button onclick="app.setLang('en')" class="px-8 py-4 rounded-xl border-2 border-primary text-primary font-black text-lg hover:bg-primary/10 transition ripple">English</button>
+  </div>
+  <p class="absolute bottom-8 text-sm text-gray-500">Black & White © 2026 | kabodad77@gmail.com</p>
+</div>
+
+<!-- LOGIN / SETUP -->
+<div id="loginScreen" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black p-4 overflow-y-auto">
+  <div class="glass-strong rounded-2xl p-8 w-full max-w-4xl neon-border my-8">
+    <div class="text-center mb-8">
+      <div class="w-20 h-20 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center mx-auto mb-4 shadow-lg shadow-primary/40">
+        <i class="fas fa-hard-hat text-3xl text-black"></i>
+      </div>
+      <h2 class="text-3xl font-black" data-key="company_setup">إعداد المنظومة</h2>
+      <p class="text-gray-400 mt-2" data-key="setup_desc">أدخل بيانات منصة الحفر والشركة لبدء التشخيص الذكي</p>
+    </div>
+    <form onsubmit="app.completeSetup(event)" class="space-y-5">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm mb-2 text-gray-400 font-bold" data-key="company_name">اسم الشركة</label>
+          <input type="text" id="companyName" class="w-full px-4 py-3.5 rounded-lg" placeholder="Black & White Drilling Co." required>
+        </div>
+        <div>
+          <label class="block text-sm mb-2 text-gray-400 font-bold" data-key="rig_id">معرف المنصة</label>
+          <input type="text" id="rigId" class="w-full px-4 py-3.5 rounded-lg" placeholder="RIG-001" required>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-sm mb-2 text-gray-400 font-bold">عدد الحفارات</label>
+          <input type="number" id="rigCount" class="w-full px-4 py-3.5 rounded-lg" placeholder="3" min="1">
+        </div>
+        <div>
+          <label class="block text-sm mb-2 text-gray-400 font-bold">العنوان</label>
+          <input type="text" id="companyAddress" class="w-full px-4 py-3.5 rounded-lg" placeholder="Basra Oil Field, Iraq">
+        </div>
+        <div>
+          <label class="block text-sm mb-2 text-gray-400 font-bold" data-key="specialization">التخصص</label>
+          <select id="specialization" class="w-full px-4 py-3.5 rounded-lg">
+            <option value="drilling">الحفر الاتجاهي | Directional Drilling</option>
+            <option value="testing">اختبار الآبار | Well Testing</option>
+            <option value="maintenance">الصيانة العامة | General Maintenance</option>
+            <option value="offshore">الحفر البحري | Offshore</option>
+          </select>
+        </div>
+      </div>
+      <div class="p-4 rounded-xl bg-surface/50 border border-primary/30">
+        <h4 class="font-bold text-sm mb-4 text-primary"><i class="fas fa-phone-alt mr-2"></i> أرقام الاتصال بالأقسام (Department Contact Directory)</h4>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div><label class="text-xs text-gray-400 block mb-1 font-bold">الصيانة | Maintenance</label><input type="tel" id="phoneMaintenance" class="w-full px-3 py-2.5 rounded-lg text-sm" placeholder="0021891xxxxxxx"></div>
+          <div><label class="text-xs text-gray-400 block mb-1 font-bold">المحاسبة | Accounting</label><input type="tel" id="phoneAccounting" class="w-full px-3 py-2.5 rounded-lg text-sm" placeholder="0021891xxxxxxx"></div>
+          <div><label class="text-xs text-gray-400 block mb-1 font-bold">الإسعاف | Medical</label><input type="tel" id="phoneMedical" class="w-full px-3 py-2.5 rounded-lg text-sm" placeholder="0021891xxxxxxx"></div>
+          <div><label class="text-xs text-gray-400 block mb-1 font-bold">الطوارئ | Emergency</label><input type="tel" id="phoneEmergency" class="w-full px-3 py-2.5 rounded-lg text-sm" placeholder="0021891xxxxxxx"></div>
+          <div><label class="text-xs text-gray-400 block mb-1 font-bold">المطبخ | Catering</label><input type="tel" id="phoneCatering" class="w-full px-3 py-2.5 rounded-lg text-sm" placeholder="0021891xxxxxxx"></div>
+          <div><label class="text-xs text-gray-400 block mb-1 font-bold">السيفتي | Safety</label><input type="tel" id="phoneSafety" class="w-full px-3 py-2.5 rounded-lg text-sm" placeholder="0021891xxxxxxx"></div>
+          <div><label class="text-xs text-gray-400 block mb-1 font-bold">التأمين | Insurance</label><input type="tel" id="phoneInsurance" class="w-full px-3 py-2.5 rounded-lg text-sm" placeholder="0021891xxxxxxx"></div>
+          <div><label class="text-xs text-gray-400 block mb-1 font-bold">اللوجيستيك | Logistics</label><input type="tel" id="phoneLogistics" class="w-full px-3 py-2.5 rounded-lg text-sm" placeholder="0021891xxxxxxx"></div>
+          <div><label class="text-xs text-gray-400 block mb-1 font-bold">الدعم الفني | Support</label><input type="tel" id="phoneSupport" class="w-full px-3 py-2.5 rounded-lg text-sm" placeholder="00218917674944" value="00218917674944"></div>
+        </div>
+      </div>
+      <div>
+        <label class="block text-sm mb-2 text-gray-400 font-bold" data-key="user_role">الدور الوظيفي</label>
+        <select id="userRole" class="w-full px-4 py-3.5 rounded-lg">
+          <option value="technician">فني ميكانيك/كهرباء | Technician</option>
+          <option value="manager">مدير المنصة | Rig Manager</option>
+          <option value="hse">مسؤول السلامة | HSE Officer</option>
+          <option value="admin">مدير النظام | Administrator</option>
+        </select>
+      </div>
+      <div class="p-4 rounded-xl bg-primary/10 border border-primary/30">
+        <div class="flex items-center gap-3 mb-2">
+          <i class="fas fa-shield-alt text-primary"></i>
+          <span class="font-bold text-sm" data-key="security_note">الأمان والامتثال</span>
+        </div>
+        <p class="text-xs text-gray-400 leading-relaxed" data-key="security_desc">جميع البيانات مشفرة. سجل التدقيق (Blockchain) مفعل تلقائياً. قاعدة البيانات المحلية (IndexedDB) تضمن العمل Offline.</p>
+      </div>
+      <button type="submit" class="w-full btn-primary py-4 rounded-xl font-black text-black text-lg ripple mt-2">
+        <span data-key="start_system">تشغيل المنظومة وحفظ البيانات</span> <i class="fas fa-rocket mr-2"></i>
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="mainApp" class="hidden min-h-screen flex flex-col">
+  <!-- HEADER -->
+  <header class="glass-strong sticky top-0 z-40 px-4 py-3 flex items-center justify-between border-b border-primary/20 no-print">
+    <div class="flex items-center gap-3">
+      <button onclick="app.toggleSidebar()" class="lg:hidden p-2.5 rounded-lg hover:bg-surfaceLight/40 transition">
+        <i class="fas fa-bars text-primary text-lg"></i>
+      </button>
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center shadow-lg shadow-primary/30">
+          <i class="fas fa-oil-well text-black text-lg"></i>
+        </div>
+        <div class="hidden sm:block">
+          <h1 class="font-black text-lg leading-tight text-white" id="headerCompany">Black & White</h1>
+          <div class="flex items-center gap-2">
+            <p class="text-xs text-gray-400" id="headerRig">RIG-001</p>
+            <span class="px-1.5 py-0.5 rounded text-[10px] bg-primary/20 text-primary font-black">V3.2</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flex items-center gap-2 sm:gap-3">
+      <button onclick="app.triggerSOS()" class="hidden sm:flex items-center gap-2 px-3 py-2 rounded-lg bg-danger/20 border border-danger/40 text-danger font-black text-sm hover:bg-danger/30 transition sos-blink">
+        <i class="fas fa-exclamation-triangle"></i>
+        <span class="hidden md:inline" data-key="sos">SOS طوارئ</span>
+      </button>
+      <button onclick="app.toggleOfflineMode()" id="connectivityBtn" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface/60 border border-primary/30 hover:bg-surfaceLight/40 transition cursor-pointer">
+        <span class="status-dot" id="connectionStatus"></span>
+        <span class="text-xs font-black" id="connectionText">Online</span>
+        <i class="fas fa-wifi text-xs text-success" id="wifiIcon"></i>
+      </button>
+      <button onclick="app.toggleLang()" class="p-2 rounded-lg hover:bg-surfaceLight/40 text-primary font-black text-sm transition">AR/EN</button>
+      <div class="w-9 h-9 rounded-full bg-gradient-to-br from-primary to-purple flex items-center justify-center text-xs font-black text-black shadow-md" id="userAvatar">T</div>
+    </div>
+  </header>
+
+  <!-- EDGE AI OFFLINE BANNER -->
+  <div id="offlineBanner" class="hidden bg-warning/20 border-b border-warning/40 px-4 py-2 text-center no-print">
+    <p class="text-sm text-warning font-black"><i class="fas fa-microchip mr-2"></i> <span data-key="edge_ai_msg">أنت تعمل الآن بكفاءة الذكاء الاصطناعي المحلي (Edge AI) - سيتم مزامنة البيانات تلقائياً عند الاتصال</span></p>
+  </div>
+
+  <div class="flex flex-1 overflow-hidden">
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="glass-strong w-72 flex-shrink-0 flex-col hidden lg:flex border-l border-primary/20 no-print">
+      <nav class="flex-1 p-4 space-y-1.5 overflow-y-auto hide-scrollbar">
+        <button onclick="app.navigate('dashboard')" class="nav-item w-full flex items-center gap-3 px-4 py-3.5 rounded-xl hover:bg-primary/10 transition text-right" data-page="dashboard">
+          <i class="fas fa-chart-line text-primary w-5 text-center"></i>
+          <span class="font-black" data-key="dashboard">لوحة التحكم</span>
+        </button>
+        <button onclick="app.navigate('diagnosis')" class="nav-item w-full flex items-center gap-3 px-4 py-3.5 rounded-xl hover:bg-primary/10 transition text-right" data-page="diagnosis">
+          <i class="fas fa-camera text-primary w-5 text-center"></i>
+          <span class="font-black" data-key="ai_diagnosis">التشخيص الذكي + AR</span>
+        </button>
+        <button onclick="app.navigate('advisor')" class="nav-item w-full flex items-center gap-3 px-4 py-3.5 rounded-xl hover:bg-primary/10 transition text-right" data-page="advisor">
+          <i class="fas fa-wrench text-primary w-5 text-center"></i>
+          <span class="font-black" data-key="advisor">الحلول والتنبؤ</span>
+        </button>
+        <button onclick="app.navigate('digitaltwin')" class="nav-item w-full flex items-center gap-3 px-4 py-3.5 rounded-xl hover:bg-primary/10 transition text-right" data-page="digitaltwin">
+          <i class="fas fa-cube text-purple w-5 text-center"></i>
+          <span class="font-black" data-key="digital_twin">التوأم الرقمي 3D</span>
+        </button>
+        <button onclick="app.navigate('iot')" class="nav-item w-full flex items-center gap-3 px-4 py-3.5 rounded-xl hover:bg-primary/10 transition text-right" data-page="iot">
+          <i class="fas fa-microchip text-success w-5 text-center"></i>
+          <span class="font-black" data-key="iot_sensors">مستشعرات IoT</span>
+        </button>
+        <button onclick="app.navigate('knowledge')" class="nav-item w-full flex items-center gap-3 px-4 py-3.5 rounded-xl hover:bg-primary/10 transition text-right" data-page="knowledge">
+          <i class="fas fa-book text-primary w-5 text-center"></i>
+          <span class="font-black" data-key="knowledge">القاموس والمعرفة</span>
+        </button>
+        <button onclick="app.navigate('hse')" class="nav-item w-full flex items-center gap-3 px-4 py-3.5 rounded-xl hover:bg-primary/10 transition text-right" data-page="hse">
+          <i class="fas fa-shield-alt text-primary w-5 text-center"></i>
+          <span class="font-black" data-key="hse">السلامة والامتثال</span>
+        </button>
+        <button onclick="app.navigate('inventory')" class="nav-item w-full flex items-center gap-3 px-4 py-3.5 rounded-xl hover:bg-primary/10 transition text-right" data-page="inventory">
+          <i class="fas fa-boxes text-primary w-5 text-center"></i>
+          <span class="font-black" data-key="inventory">المخزون والقطع</span>
+        </button>
+        <button onclick="app.navigate('collaboration')" class="nav-item w-full flex items-center gap-3 px-4 py-3.5 rounded-xl hover:bg-primary/10 transition text-right" data-page="collaboration">
+          <i class="fas fa-comments text-info w-5 text-center"></i>
+          <span class="font-black" data-key="collaboration">التعاون المباشر</span>
+          <span class="ml-auto px-2 py-0.5 rounded-full bg-danger/20 text-danger text-[10px] font-black">2</span>
+        </button>
+        <button onclick="app.navigate('training')" class="nav-item w-full flex items-center gap-3 px-4 py-3.5 rounded-xl hover:bg-primary/10 transition text-right" data-page="training">
+          <i class="fas fa-graduation-cap text-warning w-5 text-center"></i>
+          <span class="font-black" data-key="training">محاكي التدريب</span>
+        </button>
+        <button onclick="app.navigate('reports')" class="nav-item w-full flex items-center gap-3 px-4 py-3.5 rounded-xl hover:bg-primary/10 transition text-right" data-page="reports">
+          <i class="fas fa-file-alt text-primary w-5 text-center"></i>
+          <span class="font-black" data-key="reports">التقارير</span>
+        </button>
+        <div class="pt-3 border-t border-primary/20">
+          <button onclick="app.navigate('settings')" class="nav-item w-full flex items-center gap-3 px-4 py-3.5 rounded-xl hover:bg-primary/10 transition text-right" data-page="settings">
+            <i class="fas fa-cog text-primary w-5 text-center"></i>
+            <span class="font-black" data-key="settings">الإعدادات</span>
+          </button>
+        </div>
+      </nav>
+      <div class="p-4 border-t border-primary/20">
+        <div class="glass rounded-xl p-4">
+          <div class="flex items-center gap-2 mb-3">
+            <i class="fas fa-headset text-primary"></i>
+            <span class="font-black text-sm" data-key="support">الدعم الفني 24/7</span>
+          </div>
+          <p class="text-xs text-gray-400 mb-1">kabodad77@gmail.com</p>
+          <p class="text-xs text-gray-400">00218917674944</p>
+          <div class="mt-3 pt-3 border-t border-primary/20 flex items-center gap-2">
+            <i class="fas fa-link text-[10px] text-primary"></i>
+            <span class="text-[10px] text-gray-400 blockchain-hash">0x7a3f...9e2d</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MOBILE SIDEBAR -->
+    <div id="mobileOverlay" onclick="app.toggleSidebar()" class="fixed inset-0 bg-black/60 z-30 hidden lg:hidden backdrop-blur-sm no-print"></div>
+    <aside id="mobileSidebar" class="fixed inset-y-0 right-0 w-72 glass-strong z-40 transform translate-x-full lg:hidden transition-transform duration-300 flex flex-col no-print">
+      <div class="p-4 flex justify-between items-center border-b border-primary/20">
+        <span class="font-black text-xl">RigMaster Pro</span>
+        <button onclick="app.toggleSidebar()" class="p-2 hover:bg-surfaceLight/30 rounded-lg"><i class="fas fa-times text-lg"></i></button>
+      </div>
+      <nav class="flex-1 p-4 space-y-1 overflow-y-auto hide-scrollbar" id="mobileNav"></nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main id="mainContent" class="flex-1 overflow-y-auto p-4 lg:p-6 hide-scrollbar">
+
+      <!-- DASHBOARD -->
+      <div id="page-dashboard" class="page fade-in">
+        <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-black mb-1 text-white" data-key="welcome">مرحباً بك في RigMaster Pro</h2>
+            <p class="text-gray-400" data-key="dashboard_desc">نظرة عامة شاملة على المنصة والأنظمة المتصلة</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="app.navigate('digitaltwin')" class="px-4 py-2 rounded-lg bg-purple/20 text-purple font-black text-sm border border-purple/30 hover:bg-purple/30 transition no-print">
+              <i class="fas fa-cube mr-1"></i> Digital Twin
+            </button>
+            <button onclick="app.triggerSOS()" class="px-4 py-2 rounded-lg bg-danger/20 text-danger font-black text-sm border border-danger/30 hover:bg-danger/30 transition sm:hidden no-print">
+              <i class="fas fa-exclamation-triangle mr-1"></i> SOS
+            </button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-4 mb-6">
+          <div class="glass rounded-xl p-4 weather-card border border-primary/20">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-gray-400 text-sm font-bold"><i class="fas fa-cloud-sun mr-1"></i> حالة الطقس</span>
+              <span class="text-xs text-gray-400">Offshore Rig</span>
+            </div>
+            <div class="flex items-end gap-2">
+              <span class="text-3xl font-black text-white">38°C</span>
+              <span class="text-sm text-warning mb-1 font-bold"><i class="fas fa-wind mr-1"></i> رياح 25km/h</span>
+            </div>
+            <p class="text-xs text-success mt-2 font-bold"><i class="fas fa-check-circle mr-1"></i> آمن للصيانة الخارجية</p>
+          </div>
+          <div class="glass rounded-xl p-4 neon-border">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-gray-400 text-sm font-bold" data-key="total_diagnoses">التشخيصات</span>
+              <i class="fas fa-stethoscope text-primary"></i>
+            </div>
+            <p class="text-3xl font-black text-white">24</p>
+            <p class="text-xs text-success mt-1 font-bold">+3 هذا الأسبوع</p>
+          </div>
+          <div class="glass rounded-xl p-4 neon-border">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-gray-400 text-sm font-bold" data-key="critical_faults">أعطال حرجة</span>
+              <i class="fas fa-exclamation-triangle text-danger"></i>
+            </div>
+            <p class="text-3xl font-black text-danger">2</p>
+            <p class="text-xs text-danger mt-1 font-bold">تتطلب تدخل فوري</p>
+          </div>
+          <div class="glass rounded-xl p-4 neon-border">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-gray-400 text-sm font-bold" data-key="uptime">زمن التشغيل</span>
+              <i class="fas fa-clock text-success"></i>
+            </div>
+            <p class="text-3xl font-black text-success">98.2%</p>
+            <p class="text-xs text-success mt-1 font-bold">آخر 30 يوم</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+          <div class="lg:col-span-2 glass rounded-xl p-5">
+            <h3 class="font-black mb-4 flex items-center gap-2 text-white"><i class="fas fa-map-marked-alt text-primary"></i> <span data-key="multi_rig">مركز القيادة المتعدد</span></h3>
+            <div class="relative rounded-xl overflow-hidden bg-black h-64 border border-primary/30">
+              <div class="absolute inset-0 grid-bg opacity-50"></div>
+              <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                <div class="w-4 h-4 rounded-full bg-primary animate-ping absolute"></div>
+                <div class="w-4 h-4 rounded-full bg-primary relative z-10 border-2 border-white"></div>
+                <div class="absolute top-5 left-1/2 transform -translate-x-1/2 whitespace-nowrap bg-black px-2 py-1 rounded text-xs font-black border border-primary/30 text-white">RIG-001 (You)</div>
+              </div>
+              <div class="absolute top-1/3 left-1/4">
+                <div class="w-3 h-3 rounded-full bg-warning relative z-10 border border-white"></div>
+                <div class="absolute top-4 left-1/2 transform -translate-x-1/2 whitespace-nowrap bg-black px-2 py-1 rounded text-xs font-black border border-warning/30 text-white">RIG-002 <span class="text-warning">⚠</span></div>
+              </div>
+              <div class="absolute bottom-1/3 right-1/4">
+                <div class="w-3 h-3 rounded-full bg-success relative z-10 border border-white"></div>
+                <div class="absolute top-4 left-1/2 transform -translate-x-1/2 whitespace-nowrap bg-black px-2 py-1 rounded text-xs font-black border border-success/30 text-white">RIG-003 <span class="text-success">✓</span></div>
+              </div>
+              <div class="absolute bottom-4 left-4 right-4 flex justify-between text-xs text-gray-400">
+                <span>3 Active Rigs</span>
+                <span>1 Warning | 2 Normal</span>
+              </div>
+            </div>
+          </div>
+          <div class="glass rounded-xl p-5">
+            <h3 class="font-black mb-4 flex items-center gap-2 text-white"><i class="fas fa-bell text-primary"></i> <span data-key="alerts">التنبيهات الذكية</span></h3>
+            <div class="space-y-3">
+              <div class="p-3 rounded-lg bg-black border border-warning/30">
+                <div class="flex items-center justify-between mb-1"><span class="font-black text-sm text-white">CAT 4 Compliance</span><span class="text-xs text-warning font-bold">جديد</span></div>
+                <p class="text-xs text-gray-400">فحص إلزامي مطلوب للمعدة المعتمدة</p>
+              </div>
+              <div class="p-3 rounded-lg bg-black border border-primary/30">
+                <div class="flex items-center justify-between mb-1"><span class="font-black text-sm text-white">مزامنة تلقائية</span><span class="text-xs text-primary font-bold">تمت</span></div>
+                <p class="text-xs text-gray-400">12 سجل تشخيص متزامن مع السحابة</p>
+              </div>
+              <div class="p-3 rounded-lg bg-black border border-purple/30">
+                <div class="flex items-center justify-between mb-1"><span class="font-black text-sm text-white">Blockchain Audit</span><span class="text-xs text-purple font-bold">مؤكد</span></div>
+                <p class="text-xs text-gray-400 blockchain-hash">Block #89201: 0x3a7f...2d9e</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="glass rounded-xl p-5">
+            <h3 class="font-black mb-4 flex items-center gap-2 text-white"><i class="fas fa-history text-primary"></i> <span data-key="recent_activity">النشاط الأخير</span></h3>
+            <div class="space-y-3" id="activityList">
+              <div class="flex items-start gap-3 p-3 rounded-lg bg-black severity-critical">
+                <div class="w-10 h-10 rounded-full bg-danger/20 flex items-center justify-center flex-shrink-0"><i class="fas fa-fire text-danger"></i></div>
+                <div class="flex-1">
+                  <p class="font-black text-sm text-white">كسر في الختم الرئيسي | Main Seal Breach</p>
+                  <p class="text-xs text-gray-400">RIG-001 • منذ 2 ساعة • HYD-S1-R1</p>
+                </div>
+                <span class="px-2 py-1 rounded text-xs bg-danger/20 text-danger font-black">حرج</span>
+              </div>
+              <div class="flex items-start gap-3 p-3 rounded-lg bg-black severity-warning">
+                <div class="w-10 h-10 rounded-full bg-warning/20 flex items-center justify-center flex-shrink-0"><i class="fas fa-temperature-high text-warning"></i></div>
+                <div class="flex-1">
+                  <p class="font-black text-sm text-white">ارتفاع حرارة محرك | Engine Overheat</p>
+                  <p class="text-xs text-gray-400">RIG-001 • منذ 5 ساعات</p>
+                </div>
+                <span class="px-2 py-1 rounded text-xs bg-warning/20 text-warning font-black">تحذير</span>
+              </div>
+              <div class="flex items-start gap-3 p-3 rounded-lg bg-black severity-low">
+                <div class="w-10 h-10 rounded-full bg-success/20 flex items-center justify-center flex-shrink-0"><i class="fas fa-oil-can text-success"></i></div>
+                <div class="flex-1">
+                  <p class="font-black text-sm text-white">تسرب زيت خفيف | Minor Oil Leak</p>
+                  <p class="text-xs text-gray-400">RIG-001 • منذ يوم</p>
+                </div>
+                <span class="px-2 py-1 rounded text-xs bg-success/20 text-success font-black">منخفض</span>
+              </div>
+            </div>
+          </div>
+          <div class="glass rounded-xl p-5">
+            <h3 class="font-black mb-4 flex items-center gap-2 text-white"><i class="fas fa-calendar-alt text-primary"></i> <span data-key="predictive_cal">التقويم التنبؤي</span></h3>
+            <div class="space-y-3">
+              <div class="p-3 rounded-lg bg-black border-l-4 border-danger flex justify-between items-center">
+                <div><p class="font-black text-sm text-white">فحص الختم الرئيسي</p><p class="text-xs text-gray-400">HYD-S1-R1 • خلال 48 ساعة</p></div>
+                <span class="text-danger font-black text-sm">48h</span>
+              </div>
+              <div class="p-3 rounded-lg bg-black border-l-4 border-warning flex justify-between items-center">
+                <div><p class="font-black text-sm text-white">تبديل Bearing Top Drive</p><p class="text-xs text-gray-400">BRG-TD-88 • خلال 5 أيام</p></div>
+                <span class="text-warning font-black text-sm">5d</span>
+              </div>
+              <div class="p-3 rounded-lg bg-black border-l-4 border-success flex justify-between items-center">
+                <div><p class="font-black text-sm text-white">صيانة دورية لمضخة الطين</p><p class="text-xs text-gray-400">Mud Pump #2 • خلال 14 يوم</p></div>
+                <span class="text-success font-black text-sm">14d</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI DIAGNOSIS + DUAL-LENS -->
+      <div id="page-diagnosis" class="page hidden fade-in">
+        <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-black mb-1 text-white" data-key="ai_visual_diagnosis">التشخيص البصري الذكي + AR</h2>
+            <p class="text-gray-400" data-key="diagnosis_desc">صور المعدة بالكاميرا أو ارفع ملفاً للتحليل الفوري مع الواقع المعزز</p>
+          </div>
+          <div class="flex items-center gap-2 bg-surface rounded-lg p-1 border border-primary/30">
+            <button onclick="app.setImagingMode('rgb')" id="btnRgb" class="px-4 py-2 rounded-md text-sm font-black bg-primary text-black transition">RGB</button>
+            <button onclick="app.setImagingMode('thermal')" id="btnThermal" class="px-4 py-2 rounded-md text-sm font-black text-gray-400 hover:text-white transition">Thermal</button>
+            <button onclick="app.setImagingMode('ar')" id="btnAr" class="px-4 py-2 rounded-md text-sm font-black text-gray-400 hover:text-white transition">AR</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 space-y-4">
+            <div class="glass rounded-xl p-1 relative overflow-hidden" style="min-height:420px;">
+              <div id="cameraPlaceholder" class="absolute inset-0 flex flex-col items-center justify-center">
+                <div class="w-24 h-24 rounded-full bg-surfaceLight/30 flex items-center justify-center mb-5 pulse-ring">
+                  <i class="fas fa-camera text-4xl text-primary"></i>
+                </div>
+                <p class="text-gray-400 mb-5 text-lg font-bold" data-key="capture_or_upload">التقط صورة أو ارفع ملفاً</p>
+                <div class="flex gap-3">
+                  <button onclick="app.simulateCapture()" class="btn-primary px-7 py-3.5 rounded-xl font-black text-black text-lg ripple">
+                    <i class="fas fa-camera mr-2"></i><span data-key="capture">التقاط</span>
+                  </button>
+                  <label class="px-7 py-3.5 rounded-xl border-2 border-primary text-primary font-black hover:bg-primary/10 transition cursor-pointer ripple">
+                    <i class="fas fa-upload mr-2"></i><span data-key="upload">رفع</span>
+                    <input type="file" accept="image/*" class="hidden" onchange="app.handleUpload(this)">
+                  </label>
+                </div>
+              </div>
+              <div id="cameraPreview" class="hidden absolute inset-0 bg-black">
+                <img id="previewImage" class="w-full h-full object-contain" src="" alt="">
+                <div id="scanOverlay" class="hidden absolute inset-0">
+                  <div class="scan-line"></div>
+                  <div class="absolute inset-0 border-2 border-primary/50 m-10 rounded-xl">
+                    <div class="absolute top-0 left-0 w-5 h-5 border-t-3 border-l-3 border-primary"></div>
+                    <div class="absolute top-0 right-0 w-5 h-5 border-t-3 border-r-3 border-primary"></div>
+                    <div class="absolute bottom-0 left-0 w-5 h-5 border-b-3 border-l-3 border-primary"></div>
+                    <div class="absolute bottom-0 right-0 w-5 h-5 border-b-3 border-r-3 border-primary"></div>
+                  </div>
+                  <div class="absolute bottom-10 left-0 right-0 text-center">
+                    <div class="inline-flex items-center gap-3 px-5 py-3 rounded-full bg-black/80 text-primary font-black border border-primary/30">
+                      <div class="loader w-5 h-5 border-2"></div>
+                      <span data-key="analyzing">جارٍ التحليل بالذكاء الاصطناعي...</span>
+                    </div>
+                  </div>
+                </div>
+                <div id="arOverlay" class="hidden absolute inset-0 ar-overlay">
+                  <div class="absolute top-1/4 left-1/4 bg-black/80 px-3 py-2 rounded-lg border border-primary/50 text-primary text-xs font-black">
+                    <i class="fas fa-thermometer-half mr-1"></i> 68.5°C Hotspot
+                  </div>
+                  <div class="absolute top-1/2 right-1/4 bg-black/80 px-3 py-2 rounded-lg border border-danger/50 text-danger text-xs font-black">
+                    <i class="fas fa-exclamation-circle mr-1"></i> Seal Breach 98%
+                  </div>
+                  <div class="absolute bottom-1/3 left-1/3 bg-black/80 px-3 py-2 rounded-lg border border-warning/50 text-warning text-xs font-black">
+                    <i class="fas fa-wrench mr-1"></i> Torque: 450 Nm
+                  </div>
+                  <svg class="absolute inset-0 w-full h-full" style="pointer-events:none">
+                    <line x1="30%" y1="25%" x2="45%" y2="25%" stroke="#00d4ff" stroke-width="2" stroke-dasharray="4"/>
+                    <line x1="70%" y1="50%" x2="55%" y2="50%" stroke="#ff3b30" stroke-width="2" stroke-dasharray="4"/>
+                    <circle cx="45%" cy="25%" r="8" fill="none" stroke="#00d4ff" stroke-width="2" class="sensor-pulse"/>
+                    <circle cx="55%" cy="50%" r="8" fill="none" stroke="#ff3b30" stroke-width="2" class="sensor-pulse"/>
+                  </svg>
+                </div>
+              </div>
+              <div id="thermalPreview" class="hidden absolute inset-0 thermal-gradient">
+                <div class="absolute inset-0 flex items-center justify-center opacity-30">
+                  <div class="w-72 h-72 rounded-full bg-gradient-to-r from-blue-500 via-yellow-500 to-red-500 blur-3xl"></div>
+                </div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <div class="text-center">
+                    <i class="fas fa-temperature-high text-6xl text-red-500 mb-4"></i>
+                    <p class="text-white font-black text-2xl">68.5°C</p>
+                    <p class="text-red-400 text-sm font-black">Hotspot Detected</p>
+                    <p class="text-gray-400 text-xs mt-2">Delta T: +23°C from ambient</p>
+                  </div>
+                </div>
+                <div class="absolute bottom-6 right-6 left-6">
+                  <div class="flex justify-between text-xs text-gray-400 font-black">
+                    <span>20°C</span><span>45°C</span><span>70°C</span><span>100°C</span>
+                  </div>
+                  <div class="h-2.5 rounded-full mt-2 bg-gradient-to-r from-blue-500 via-green-500 via-yellow-500 to-red-500"></div>
+                </div>
+              </div>
+            </div>
+            <div class="flex gap-3">
+              <button onclick="app.startVoiceNote()" id="voiceBtn" class="flex-1 glass rounded-xl py-3.5 font-black text-primary border border-primary/30 hover:bg-primary/10 transition">
+                <i class="fas fa-microphone mr-2"></i><span data-key="voice_note">ملاحظة صوتية</span>
+              </button>
+              <button onclick="app.resetDiagnosis()" class="px-5 py-3.5 rounded-xl border border-gray-500 text-gray-400 hover:bg-surfaceLight/20 transition">
+                <i class="fas fa-redo"></i>
+              </button>
+            </div>
+          </div>
+          <div class="glass rounded-xl p-6 h-fit">
+            <h3 class="font-black mb-5 flex items-center gap-2 text-lg text-white"><i class="fas fa-robot text-primary"></i> <span data-key="analysis_results">نتائج التحليل الذكي</span></h3>
+            <div id="analysisEmpty" class="text-center py-10 text-gray-400">
+              <i class="fas fa-brain text-5xl mb-4 opacity-30"></i>
+              <p data-key="waiting_analysis">في انتظار الصورة للتحليل العميق...</p>
+            </div>
+            <div id="analysisResult" class="hidden space-y-5">
+              <div class="p-4 rounded-xl bg-black severity-critical">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="font-black" data-key="detected_fault">العطل المكتشف</span>
+                  <span class="px-3 py-1 rounded-lg text-xs bg-danger/20 text-danger font-black">98% <span data-key="confidence">ثقة</span></span>
+                </div>
+                <p class="text-base font-black text-white">Main Seal Breach / كسر الختم الرئيسي</p>
+                <p class="text-xs text-gray-400 mt-1">Part: HYD-S1-R1 | Type: Hydraulic Seal</p>
+              </div>
+              <div class="space-y-2">
+                <div class="flex justify-between text-sm font-black">
+                  <span class="text-gray-400" data-key="severity">مستوى الخطورة</span>
+                  <span class="text-danger font-black">CRITICAL / حرج</span>
+                </div>
+                <div class="w-full bg-surfaceLight/30 rounded-full h-2.5">
+                  <div class="bg-danger h-2.5 rounded-full progress-bar" style="width:92%"></div>
+                </div>
+              </div>
+              <div class="space-y-2">
+                <div class="flex justify-between text-sm font-black">
+                  <span class="text-gray-400" data-key="failure_probability">احتمالية العطل خلال 7 أيام</span>
+                  <span class="text-danger font-black">92%</span>
+                </div>
+                <div class="w-full bg-surfaceLight/30 rounded-full h-2.5">
+                  <div class="bg-danger h-2.5 rounded-full progress-bar" style="width:92%"></div>
+                </div>
+              </div>
+              <div class="p-4 rounded-xl bg-black border border-primary/20">
+                <p class="text-xs font-black text-primary mb-2" data-key="root_cause">السبب الجذري المحتمل (Root Cause):</p>
+                <p class="text-sm leading-relaxed text-white">Excessive pressure (4500 psi vs 3000 psi rated) + shaft misalignment 0.8mm causing seal fatigue.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-black">
+                <p class="text-xs font-black text-primary mb-3" data-key="recommended_actions">الخطوات المقترحة:</p>
+                <ul class="text-sm space-y-2 text-gray-400">
+                  <li class="flex items-start gap-2"><i class="fas fa-check-circle text-success mt-0.5"></i> <span>عزل النظام وتفريغ الضغط</span></li>
+                  <li class="flex items-start gap-2"><i class="fas fa-check-circle text-success mt-0.5"></i> <span>استبدال الختم (HYD-S1-R1)</span></li>
+                  <li class="flex items-start gap-2"><i class="fas fa-check-circle text-success mt-0.5"></i> <span>فحص الضغط بعد التركيب</span></li>
+                </ul>
+              </div>
+              <div class="p-3 rounded-lg bg-purple/10 border border-purple/20">
+                <p class="text-xs text-purple font-black mb-1"><i class="fas fa-link mr-1"></i> Blockchain Record</p>
+                <p class="text-[10px] text-gray-400 blockchain-hash">0x8f3a...2e9d | Timestamp: 2026-06-18T17:35:00Z</p>
+              </div>
+              <button onclick="app.generateReport()" class="w-full btn-primary py-3.5 rounded-xl font-black text-black ripple">
+                <i class="fas fa-file-pdf mr-2"></i><span data-key="generate_report">إنشاء تقرير تشخيصي</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADVISOR + DOWNTIME TRACKER -->
+      <div id="page-advisor" class="page hidden fade-in">
+        <div class="mb-6">
+          <h2 class="text-2xl font-black mb-1 text-white" data-key="advisor_module">وحدة الحلول والتنبؤ المتقدمة</h2>
+          <p class="text-gray-400" data-key="advisor_desc">الحلول المقترحة، تقديرات التوقف، وإدارة القطع</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 space-y-5">
+            <div class="glass rounded-xl p-6">
+              <h3 class="font-black mb-5 flex items-center gap-2 text-lg text-white"><i class="fas fa-list-ol text-primary"></i> <span data-key="solution_steps">خطوات الحل المفصلة</span></h3>
+              <div class="space-y-4">
+                <div class="flex gap-4 p-4 rounded-xl bg-black border-r-4 border-primary">
+                  <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-black font-black flex-shrink-0 shadow-lg shadow-primary/30">1</div>
+                  <div class="flex-1">
+                    <p class="font-black text-white">عزل النظام الهيدروليكي</p>
+                    <p class="text-sm text-gray-400">إغلاق الصمامات الرئيسية وتفريغ الضغط بالكامل</p>
+                    <div class="flex items-center gap-3 mt-2">
+                      <span class="text-xs text-warning font-black"><i class="fas fa-clock mr-1"></i> ETA: 15 دقيقة</span>
+                      <span class="text-xs text-gray-400">|</span>
+                      <span class="text-xs text-gray-400">Risk: Low</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex gap-4 p-4 rounded-xl bg-black border-r-4 border-primary">
+                  <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-black font-black flex-shrink-0 shadow-lg shadow-primary/30">2</div>
+                  <div class="flex-1">
+                    <p class="font-black text-white">فك الجزء التالف</p>
+                    <p class="text-sm text-gray-400">استخدام الأدوات المعتمدة لفك الختم المكسور</p>
+                    <div class="flex items-center gap-3 mt-2">
+                      <span class="text-xs text-warning font-black"><i class="fas fa-clock mr-1"></i> ETA: 45 دقيقة</span>
+                      <span class="text-xs text-gray-400">|</span>
+                      <span class="text-xs text-gray-400">Risk: Medium</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex gap-4 p-4 rounded-xl bg-black border-r-4 border-warning">
+                  <div class="w-10 h-10 rounded-full bg-warning flex items-center justify-center text-black font-black flex-shrink-0 shadow-lg shadow-warning/30">3</div>
+                  <div class="flex-1">
+                    <p class="font-black text-white">فحص المحور والتجويف</p>
+                    <p class="text-sm text-gray-400">التأكد من عدم وجود خدوش أو تآكل باستخدام borescope</p>
+                    <div class="flex items-center gap-3 mt-2">
+                      <span class="text-xs text-warning font-black"><i class="fas fa-clock mr-1"></i> ETA: 30 دقيقة</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex gap-4 p-4 rounded-xl bg-black border-r-4 border-success">
+                  <div class="w-10 h-10 rounded-full bg-success flex items-center justify-center text-black font-black flex-shrink-0 shadow-lg shadow-success/30">4</div>
+                  <div class="flex-1">
+                    <p class="font-black text-white">تركيب الختم الجديد</p>
+                    <p class="text-sm text-gray-400">تثبيت HYD-S1-R1 مع LUB-HD-02 lubrication</p>
+                    <div class="flex items-center gap-3 mt-2">
+                      <span class="text-xs text-success font-black"><i class="fas fa-clock mr-1"></i> ETA: 40 دقيقة</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="glass rounded-xl p-6 border border-danger/30">
+              <h3 class="font-black mb-5 flex items-center gap-2 text-lg text-white"><i class="fas fa-dollar-sign text-danger"></i> <span data-key="downtime_calc">مقياس فوري لتكلفة التوقف (Real-Time Downtime Cost Tracker)</span></h3>
+              <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+                <div class="p-5 rounded-xl bg-black text-center border border-primary/20">
+                  <p class="text-gray-400 text-sm mb-2 font-bold">إجمالي وقت التوقف</p>
+                  <p class="text-3xl font-black text-warning">2.5 <span class="text-base font-normal">ساعة</span></p>
+                </div>
+                <div class="p-5 rounded-xl bg-black text-center border border-primary/20">
+                  <p class="text-gray-400 text-sm mb-2 font-bold">تكلفة الساعة (Rig Day Rate)</p>
+                  <p class="text-3xl font-black text-primary">$12,500</p>
+                </div>
+                <div class="p-5 rounded-xl bg-black text-center border border-primary/20">
+                  <p class="text-gray-400 text-sm mb-2 font-bold">تكلفة قطع الغيار</p>
+                  <p class="text-3xl font-black text-info">$2,400</p>
+                </div>
+                <div class="p-5 rounded-xl bg-black text-center border border-danger/30">
+                  <p class="text-gray-400 text-sm mb-2 font-bold">التكلفة الإجمالية المقدرة</p>
+                  <p class="text-3xl font-black text-danger">$33,650</p>
+                </div>
+              </div>
+              <div class="p-4 rounded-xl bg-danger/10 border border-danger/20">
+                <div class="flex items-center gap-3">
+                  <i class="fas fa-exclamation-triangle text-danger text-xl"></i>
+                  <div>
+                    <p class="font-black text-danger text-sm">تحذير مالي فوري</p>
+                    <p class="text-xs text-gray-400">كل ساعة تأخير إضافية = خسارة $12,500. التكلفة تتضاعف بعد 4 ساعات بسبب عقود التأخير الجزائي.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="space-y-5">
+            <div class="glass rounded-xl p-6">
+              <h3 class="font-black mb-4 flex items-center gap-2 text-white"><i class="fas fa-shopping-cart text-primary"></i> <span data-key="spare_parts">القطع المطلوبة</span></h3>
+              <div class="space-y-3" id="partsList">
+                <div class="part-item p-4 rounded-xl bg-black border border-gray-600/30">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="font-black text-white">HYD-S1-R1</span>
+                    <span class="px-2 py-1 rounded-lg text-xs bg-danger/20 text-danger font-black">نفذ المخزون</span>
+                  </div>
+                  <p class="text-xs text-gray-400">Main Hydraulic Seal</p>
+                  <p class="text-xs text-gray-400 mb-3">الختم الهيدروليكي الرئيسي</p>
+                  <div class="flex gap-2">
+                    <button onclick="app.requestPart('HYD-S1-R1')" class="flex-1 py-2 rounded-lg bg-primary/20 text-primary text-xs font-black hover:bg-primary/30 transition">طلب عاجل</button>
+                    <button class="py-2 px-3 rounded-lg bg-surfaceLight/30 text-gray-400 text-xs hover:bg-surfaceLight/50 transition">بديل</button>
+                  </div>
+                </div>
+                <div class="part-item p-4 rounded-xl bg-black border border-gray-600/30">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="font-black text-white">LUB-HD-02</span>
+                    <span class="px-2 py-1 rounded-lg text-xs bg-success/20 text-success font-black">متوفر (45)</span>
+                  </div>
+                  <p class="text-xs text-gray-400">Heavy Duty Lubricant</p>
+                  <p class="text-xs text-gray-400">شحوم صناعية ثقيلة</p>
+                </div>
+              </div>
+              <button onclick="app.createPO()" class="w-full mt-4 py-3 rounded-xl border-2 border-primary text-primary font-black hover:bg-primary/10 transition text-sm">
+                <span data-key="create_po">إنشاء أمر شراء (PO)</span>
+              </button>
+            </div>
+            <div class="glass rounded-xl p-6 border border-danger/30">
+              <h3 class="font-black mb-3 flex items-center gap-2 text-danger"><i class="fas fa-exclamation-circle"></i> <span data-key="cat4_alert">تنبيه CAT 4 - إلزامي</span></h3>
+              <p class="text-sm text-gray-400 mb-4">هذا العطل مرتبط بأصل معتمد CAT 4. يتطلب فحص إلزامي فوري وتوثيق Blockchain.</p>
+              <button onclick="app.initiateCAT4()" class="w-full py-3 rounded-xl bg-danger/20 text-danger font-black hover:bg-danger/30 transition">
+                <span data-key="initiate_inspection">بدء الفحص الإلزامي + Blockchain</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DIGITAL TWIN 3D -->
+      <div id="page-digitaltwin" class="page hidden fade-in">
+        <div class="mb-6">
+          <h2 class="text-2xl font-black mb-1 text-white">التوأم الرقمي 3D | Digital Twin Viewer</h2>
+          <p class="text-gray-400">نموذج تفاعلي ثلاثي الأبعاد لمنصة الحفر مع حالة المعدات لحظياً</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 glass rounded-xl p-1 relative overflow-hidden" style="min-height:500px;">
+            <div class="absolute inset-0 flex items-center justify-center twin-3d">
+              <div class="relative w-80 h-80 twin-rotate">
+                <div class="absolute inset-0 rounded-3xl bg-gradient-to-br from-surface to-surfaceLight border-2 border-primary/30 shadow-2xl flex items-center justify-center">
+                  <div class="text-center">
+                    <i class="fas fa-oil-well text-8xl text-primary/40 mb-4"></i>
+                    <p class="text-primary font-black text-lg">RIG-001 Digital Twin</p>
+                    <p class="text-xs text-gray-400">Real-time Equipment Status</p>
+                  </div>
+                </div>
+                <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 px-3 py-1 rounded-full bg-success/20 border border-success text-success text-xs font-black">Mud Pump: OK</div>
+                <div class="absolute top-1/2 -right-4 transform -translate-y-1/2 px-3 py-1 rounded-full bg-danger/20 border border-danger text-danger text-xs font-black">Hydraulic: FAIL</div>
+                <div class="absolute -bottom-4 left-1/2 transform -translate-x-1/2 px-3 py-1 rounded-full bg-warning/20 border border-warning text-warning text-xs font-black">Top Drive: WARN</div>
+                <div class="absolute top-1/2 -left-4 transform -translate-y-1/2 px-3 py-1 rounded-full bg-success/20 border border-success text-success text-xs font-black">Power: OK</div>
+              </div>
+            </div>
+            <div class="absolute bottom-4 left-4 right-4 flex justify-between items-end">
+              <div class="glass px-4 py-2 rounded-lg text-xs">
+                <span class="text-gray-400">Last Update:</span> <span class="text-primary font-black">Just now</span>
+              </div>
+              <div class="flex gap-2">
+                <button class="p-2 rounded-lg bg-black/80 hover:bg-primary/20 text-primary transition"><i class="fas fa-expand"></i></button>
+                <button class="p-2 rounded-lg bg-black/80 hover:bg-primary/20 text-primary transition"><i class="fas fa-sync-alt"></i></button>
+              </div>
+            </div>
+          </div>
+          <div class="space-y-4">
+            <div class="glass rounded-xl p-5">
+              <h3 class="font-black mb-4 text-white">حالة المعدات المباشرة</h3>
+              <div class="space-y-3">
+                <div class="flex items-center justify-between p-3 rounded-lg bg-black">
+                  <div class="flex items-center gap-2"><div class="w-3 h-3 rounded-full bg-success"></div><span class="text-sm text-white">Mud Pump #1</span></div>
+                  <span class="text-xs text-success font-black">Normal</span>
+                </div>
+                <div class="flex items-center justify-between p-3 rounded-lg bg-black border border-danger/20">
+                  <div class="flex items-center gap-2"><div class="w-3 h-3 rounded-full bg-danger animate-pulse"></div><span class="text-sm text-white">Hydraulic Seal</span></div>
+                  <span class="text-xs text-danger font-black">Critical</span>
+                </div>
+                <div class="flex items-center justify-between p-3 rounded-lg bg-black border border-warning/20">
+                  <div class="flex items-center gap-2"><div class="w-3 h-3 rounded-full bg-warning"></div><span class="text-sm text-white">Top Drive Bearing</span></div>
+                  <span class="text-xs text-warning font-black">Warning</span>
+                </div>
+                <div class="flex items-center justify-between p-3 rounded-lg bg-black">
+                  <div class="flex items-center gap-2"><div class="w-3 h-3 rounded-full bg-success"></div><span class="text-sm text-white">Power Generator</span></div>
+                  <span class="text-xs text-success font-black">Normal</span>
+                </div>
+              </div>
+            </div>
+            <div class="glass rounded-xl p-5">
+              <h3 class="font-black mb-3 text-white">عمر القطع المتبقي</h3>
+              <div class="space-y-3">
+                <div>
+                  <div class="flex justify-between text-xs mb-1"><span class="text-white">Top Drive Bearing</span><span class="text-warning">45% remaining</span></div>
+                  <div class="w-full bg-surfaceLight/30 rounded-full h-2"><div class="bg-warning h-2 rounded-full" style="width:45%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs mb-1"><span class="text-white">Mud Pump Liner</span><span class="text-success">78% remaining</span></div>
+                  <div class="w-full bg-surfaceLight/30 rounded-full h-2"><div class="bg-success h-2 rounded-full" style="width:78%"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- IOT SENSORS -->
+      <div id="page-iot" class="page hidden fade-in">
+        <div class="mb-6">
+          <h2 class="text-2xl font-black mb-1 text-white">مستشعرات IoT | Real-Time Sensor Fusion</h2>
+          <p class="text-gray-400">قراءات حية Vibration, Temperature, Pressure, Acoustic Emission</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div class="glass rounded-xl p-5 border border-success/30">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-gray-400 text-sm font-black"><i class="fas fa-wave-square mr-1"></i> Vibration</span>
+              <span class="status-dot status-online"></span>
+            </div>
+            <p class="text-3xl font-black text-success">2.4 <span class="text-sm font-normal">mm/s</span></p>
+            <p class="text-xs text-success mt-1 font-bold">ISO 10816: Normal</p>
+            <div class="mt-3 h-16 flex items-end gap-1">
+              <div class="flex-1 bg-success/30 rounded-t" style="height:40%"></div>
+              <div class="flex-1 bg-success/30 rounded-t" style="height:55%"></div>
+              <div class="flex-1 bg-success/30 rounded-t" style="height:35%"></div>
+              <div class="flex-1 bg-success/30 rounded-t" style="height:60%"></div>
+              <div class="flex-1 bg-success/30 rounded-t" style="height:45%"></div>
+              <div class="flex-1 bg-success/50 rounded-t" style="height:70%"></div>
+            </div>
+          </div>
+          <div class="glass rounded-xl p-5 border border-danger/30">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-gray-400 text-sm font-black"><i class="fas fa-thermometer-half mr-1"></i> Temperature</span>
+              <span class="status-dot status-online"></span>
+            </div>
+            <p class="text-3xl font-black text-danger">68.5 <span class="text-sm font-normal">°C</span></p>
+            <p class="text-xs text-danger mt-1 font-bold">Threshold: 65°C exceeded!</p>
+            <div class="mt-3 h-16 flex items-end gap-1">
+              <div class="flex-1 bg-danger/30 rounded-t" style="height:50%"></div>
+              <div class="flex-1 bg-danger/30 rounded-t" style="height:65%"></div>
+              <div class="flex-1 bg-danger/30 rounded-t" style="height:80%"></div>
+              <div class="flex-1 bg-danger/50 rounded-t" style="height:95%"></div>
+              <div class="flex-1 bg-danger/30 rounded-t" style="height:70%"></div>
+              <div class="flex-1 bg-danger/30 rounded-t" style="height:85%"></div>
+            </div>
+          </div>
+          <div class="glass rounded-xl p-5 border border-warning/30">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-gray-400 text-sm font-black"><i class="fas fa-tachometer-alt mr-1"></i> Pressure</span>
+              <span class="status-dot status-online"></span>
+            </div>
+            <p class="text-3xl font-black text-warning">4,500 <span class="text-sm font-normal">psi</span></p>
+            <p class="text-xs text-warning mt-1 font-bold">Rated: 3,000 psi | Overload!</p>
+            <div class="mt-3 h-16 flex items-end gap-1">
+              <div class="flex-1 bg-warning/30 rounded-t" style="height:60%"></div>
+              <div class="flex-1 bg-warning/30 rounded-t" style="height:75%"></div>
+              <div class="flex-1 bg-warning/30 rounded-t" style="height:90%"></div>
+              <div class="flex-1 bg-warning/50 rounded-t" style="height:100%"></div>
+              <div class="flex-1 bg-warning/30 rounded-t" style="height:85%"></div>
+              <div class="flex-1 bg-warning/30 rounded-t" style="height:95%"></div>
+            </div>
+          </div>
+          <div class="glass rounded-xl p-5 border border-primary/30">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-gray-400 text-sm font-black"><i class="fas fa-volume-up mr-1"></i> Acoustic</span>
+              <span class="status-dot status-online"></span>
+            </div>
+            <p class="text-3xl font-black text-primary">82 <span class="text-sm font-normal">dB</span></p>
+            <p class="text-xs text-primary mt-1 font-bold">Bearing noise detected</p>
+            <div class="mt-3 h-16 flex items-end gap-1">
+              <div class="flex-1 bg-primary/30 rounded-t" style="height:30%"></div>
+              <div class="flex-1 bg-primary/30 rounded-t" style="height:45%"></div>
+              <div class="flex-1 bg-primary/30 rounded-t" style="height:60%"></div>
+              <div class="flex-1 bg-primary/50 rounded-t" style="height:85%"></div>
+              <div class="flex-1 bg-primary/30 rounded-t" style="height:55%"></div>
+              <div class="flex-1 bg-primary/30 rounded-t" style="height:70%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="glass rounded-xl p-6">
+          <h3 class="font-black mb-4 text-white">Sensor Fusion AI Analysis</h3>
+          <div class="p-4 rounded-xl bg-black border border-danger/30 mb-4">
+            <div class="flex items-start gap-3">
+              <div class="w-12 h-12 rounded-full bg-danger/20 flex items-center justify-center flex-shrink-0"><i class="fas fa-brain text-danger text-xl"></i></div>
+              <div>
+                <p class="font-black text-danger">AI Cross-Validation Alert</p>
+                <p class="text-sm text-gray-400">Thermal (+23°C delta) + Pressure (4500 psi) + Acoustic (82dB bearing noise) = <span class="text-danger font-black">Confirmed Seal Failure</span></p>
+                <p class="text-xs text-gray-400 mt-1">Confidence boosted from 85% (visual only) to <span class="text-primary font-black">98.2%</span> with sensor fusion.</p>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-black">
+              <p class="text-xs font-black text-primary mb-2">Sensor Configuration</p>
+              <div class="space-y-2 text-sm">
+                <div class="flex justify-between"><span class="text-gray-400">Vibration Sensor ID</span><span class="font-mono text-white">VIB-RIG001-HYD</span></div>
+                <div class="flex justify-between"><span class="text-gray-400">Thermal Camera ID</span><span class="font-mono text-white">FLIR-RIG001-01</span></div>
+                <div class="flex justify-between"><span class="text-gray-400">Pressure Transmitter</span><span class="font-mono text-white">PT-204B</span></div>
+                <div class="flex justify-between"><span class="text-gray-400">Sampling Rate</span><span class="font-mono text-white">1000 Hz</span></div>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-black">
+              <p class="text-xs font-black text-primary mb-2">Edge AI Status</p>
+              <div class="space-y-2 text-sm">
+                <div class="flex justify-between"><span class="text-gray-400">Model</span><span class="text-white">YOLOv8-ONNX</span></div>
+                <div class="flex justify-between"><span class="text-gray-400">Inference Time</span><span class="text-success">42ms</span></div>
+                <div class="flex justify-between"><span class="text-gray-400">Device</span><span class="text-white">NVIDIA Jetson</span></div>
+                <div class="flex justify-between"><span class="text-gray-400">Sync Status</span><span class="text-primary">Queued (Offline)</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KNOWLEDGE -->
+      <div id="page-knowledge" class="page hidden fade-in">
+        <div class="mb-6">
+          <h2 class="text-2xl font-black mb-1 text-white" data-key="knowledge_base">قاعدة المعرفة والقاموس التقني</h2>
+          <p class="text-gray-400" data-key="knowledge_desc">البحث في الدلائل، المخططات الذكية، ومصطلحات الحفر</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 space-y-5">
+            <div class="glass rounded-xl p-4 flex gap-3">
+              <div class="relative flex-1">
+                <i class="fas fa-search absolute right-3.5 top-3.5 text-gray-400"></i>
+                <input type="text" id="knowledgeSearch" class="w-full pr-11 pl-4 py-3 rounded-lg" placeholder="ابحث في الدلائل والإجراءات..." onkeyup="app.searchKnowledge()">
+              </div>
+              <button class="px-5 py-3 rounded-lg bg-primary text-black font-black"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="glass rounded-xl p-6">
+              <h3 class="font-black mb-4 flex items-center gap-2 text-white"><i class="fas fa-book-open text-primary"></i> <span data-key="sop_manuals">دلائل التشغيل المعتمدة (SOPs)</span></h3>
+              <div class="space-y-2" id="sopList">
+                <div class="p-4 rounded-xl bg-black hover:bg-primary/5 cursor-pointer transition flex items-center justify-between group">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-danger/15 flex items-center justify-center"><i class="fas fa-file-pdf text-danger text-lg"></i></div>
+                    <div>
+                      <p class="font-black text-sm text-white">SOP-HYD-001: Hydraulic Seal Replacement</p>
+                      <p class="text-xs text-gray-400">آخر تحديث: 2026-05-15 | CAT 4 Approved</p>
+                    </div>
+                  </div>
+                  <i class="fas fa-chevron-left text-gray-400 group-hover:text-primary transition"></i>
+                </div>
+                <div class="p-4 rounded-xl bg-black hover:bg-primary/5 cursor-pointer transition flex items-center justify-between group">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-danger/15 flex items-center justify-center"><i class="fas fa-file-pdf text-danger text-lg"></i></div>
+                    <div>
+                      <p class="font-black text-sm text-white">SOP-ELC-042: Electrical Arc Detection Protocol</p>
+                      <p class="text-xs text-gray-400">آخر تحديث: 2026-04-20</p>
+                    </div>
+                  </div>
+                  <i class="fas fa-chevron-left text-gray-400 group-hover:text-primary transition"></i>
+                </div>
+                <div class="p-4 rounded-xl bg-black hover:bg-primary/5 cursor-pointer transition flex items-center justify-between group">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-danger/15 flex items-center justify-center"><i class="fas fa-file-pdf text-danger text-lg"></i></div>
+                    <div>
+                      <p class="font-black text-sm text-white">SOP-SFT-101: CAT 4 Inspection Protocol</p>
+                      <p class="text-xs text-gray-400">آخر تحديث: 2026-06-01 | Blockchain Verified</p>
+                    </div>
+                  </div>
+                  <i class="fas fa-chevron-left text-gray-400 group-hover:text-primary transition"></i>
+                </div>
+              </div>
+            </div>
+            <div class="glass rounded-xl p-6">
+              <h3 class="font-black mb-4 flex items-center gap-2 text-white"><i class="fas fa-project-diagram text-primary"></i> <span data-key="schematics">المخططات الذكية (P&ID + Electrical)</span></h3>
+              <div class="p-6 rounded-xl bg-black border-2 border-dashed border-primary/30 text-center">
+                <i class="fas fa-cloud-upload-alt text-4xl text-primary mb-4"></i>
+                <p class="text-base font-black mb-1 text-white">ارفع مخطط P&ID أو كهربائي</p>
+                <p class="text-sm text-gray-400 mb-4">سيقوم AI بتحديد موقع العطل بصرياً وربطه بالقطع</p>
+                <label class="inline-block px-6 py-3 rounded-xl bg-primary/20 text-primary font-black cursor-pointer hover:bg-primary/30 transition">
+                  <span><i class="fas fa-upload mr-2"></i> رفع مخطط</span>
+                  <input type="file" accept=".pdf,.dwg,.png,.svg" class="hidden" onchange="app.uploadSchematic()">
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="space-y-5">
+            <div class="glass rounded-xl p-6">
+              <h3 class="font-black mb-4 flex items-center gap-2 text-white"><i class="fas fa-language text-primary"></i> <span data-key="oilfield_dict">قاموس الحفر ثنائي اللغة</span></h3>
+              <div class="relative mb-4">
+                <input type="text" id="dictSearch" class="w-full px-4 py-2.5 rounded-lg text-sm" placeholder="ابحث عن مصطلح تقني..." onkeyup="app.searchDictionary()">
+              </div>
+              <div class="space-y-2 max-h-[28rem] overflow-y-auto hide-scrollbar" id="dictList">
+                <div class="p-3 rounded-lg bg-black hover:bg-primary/5 transition cursor-pointer">
+                  <p class="font-black text-sm text-primary">BOP</p>
+                  <p class="text-xs text-gray-400">Blowout Preventer | مانع الانفجار</p>
+                </div>
+                <div class="p-3 rounded-lg bg-black hover:bg-primary/5 transition cursor-pointer">
+                  <p class="font-black text-sm text-primary">Mud Pump</p>
+                  <p class="text-xs text-gray-400">مضخة الطين</p>
+                </div>
+                <div class="p-3 rounded-lg bg-black hover:bg-primary/5 transition cursor-pointer">
+                  <p class="font-black text-sm text-primary">Top Drive</p>
+                  <p class="text-xs text-gray-400">الجهاز الدوار العلوي</p>
+                </div>
+                <div class="p-3 rounded-lg bg-black hover:bg-primary/5 transition cursor-pointer">
+                  <p class="font-black text-sm text-primary">Kelly</p>
+                  <p class="text-xs text-gray-400">أنبوب كيلي / أنبوب الحفر الرئيسي</p>
+                </div>
+                <div class="p-3 rounded-lg bg-black hover:bg-primary/5 transition cursor-pointer">
+                  <p class="font-black text-sm text-primary">Annulus</p>
+                  <p class="text-xs text-gray-400">الحلقة (المسافة بين البئر والأنابيب)</p>
+                </div>
+                <div class="p-3 rounded-lg bg-black hover:bg-primary/5 transition cursor-pointer">
+                  <p class="font-black text-sm text-primary">Drawworks</p>
+                  <p class="text-xs text-gray-400">رافعة الحفر الرئيسية</p>
+                </div>
+                <div class="p-3 rounded-lg bg-black hover:bg-primary/5 transition cursor-pointer">
+                  <p class="font-black text-sm text-primary">Crown Block</p>
+                  <p class="text-xs text-gray-400">البكرة العلوية الثابتة</p>
+                </div>
+              </div>
+            </div>
+            <div class="glass rounded-xl p-5">
+              <h3 class="font-black mb-3 text-sm text-white">حالة المزامنة المحلية</h3>
+              <div class="flex items-center gap-2 mb-2">
+                <i class="fas fa-check-circle text-success"></i>
+                <span class="text-xs text-gray-400">14 دليل SOP متاح offline</span>
+              </div>
+              <div class="flex items-center gap-2 mb-2">
+                <i class="fas fa-check-circle text-success"></i>
+                <span class="text-xs text-gray-400">520 مصطلح في القاموس المحلي</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="fas fa-check-circle text-success"></i>
+                <span class="text-xs text-gray-400">3 مخططات P&ID مخزنة</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HSE -->
+      <div id="page-hse" class="page hidden fade-in">
+        <div class="mb-6">
+          <h2 class="text-2xl font-black mb-1 text-white" data-key="hse_module">السلامة والامتثال (HSE + Blockchain)</h2>
+          <p class="text-gray-400" data-key="hse_desc">فحص PPE، تحليل مخاطر العمل، وسجل التدقيق غير القابل للتعديل</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="glass rounded-xl p-6">
+            <h3 class="font-black mb-5 flex items-center gap-2 text-lg text-white"><i class="fas fa-hard-hat text-primary"></i> <span data-key="ppe_check">فحص معدات الحماية (PPE) بالذكاء الاصطناعي</span></h3>
+            <div class="relative mb-5 rounded-xl overflow-hidden bg-black border border-gray-600/30" style="height:320px;">
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <div class="w-20 h-20 rounded-full bg-surfaceLight/30 flex items-center justify-center mb-4">
+                  <i class="fas fa-user-shield text-4xl text-primary"></i>
+                </div>
+                <p class="text-gray-400 mb-4 font-bold">اضغط لفحص PPE بالكاميرا</p>
+              </div>
+              <button onclick="app.checkPPE()" class="absolute bottom-5 left-5 right-5 btn-primary py-3 rounded-xl font-black text-black">
+                <i class="fas fa-camera mr-2"></i><span data-key="scan_ppe">فحص PPE بالكاميرا</span>
+              </button>
+            </div>
+            <div id="ppeResult" class="hidden space-y-2">
+              <div class="flex items-center justify-between p-3 rounded-lg bg-success/10 border border-success/30">
+                <div class="flex items-center gap-2"><i class="fas fa-check-circle text-success"></i><span class="text-sm text-white">Helmet / الخوذة</span></div>
+                <span class="text-xs text-success font-black">متوفر</span>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-lg bg-success/10 border border-success/30">
+                <div class="flex items-center gap-2"><i class="fas fa-check-circle text-success"></i><span class="text-sm text-white">Safety Glasses / نظارات السلامة</span></div>
+                <span class="text-xs text-success font-black">متوفر</span>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-lg bg-success/10 border border-success/30">
+                <div class="flex items-center gap-2"><i class="fas fa-check-circle text-success"></i><span class="text-sm text-white">Gloves / القفازات</span></div>
+                <span class="text-xs text-success font-black">متوفر</span>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-lg bg-danger/10 border border-danger/30">
+                <div class="flex items-center gap-2"><i class="fas fa-times-circle text-danger"></i><span class="text-sm text-white">Safety Boots / حذاء السلامة</span></div>
+                <span class="text-xs text-danger font-black">غير محدد</span>
+              </div>
+              <div class="p-3 rounded-lg bg-warning/10 border border-warning/30">
+                <p class="text-xs text-warning font-black"><i class="fas fa-exclamation-triangle mr-1"></i> تحذير: Safety Boots غير مكتشف. لا يمكن بدء العمل حتى ارتدائه.</p>
+              </div>
+            </div>
+          </div>
+          <div class="space-y-5">
+            <div class="glass rounded-xl p-6">
+              <h3 class="font-black mb-5 flex items-center gap-2 text-lg text-white"><i class="fas fa-clipboard-check text-primary"></i> <span data-key="jsa_generator">مولد JSA الآمن (Job Safety Analysis)</span></h3>
+              <div class="space-y-4">
+                <div>
+                  <label class="block text-sm mb-2 text-gray-400 font-bold">نوع المهمة</label>
+                  <select class="w-full px-4 py-3 rounded-lg" id="jsaTask">
+                    <option>استبدال ختم هيدروليكي تحت ضغط</option>
+                    <option>صيانة كهربائية عالية الجهد</option>
+                    <option>فحص ضغط عالي (Hydrotest)</option>
+                    <option>صيانة Top Drive على الارتفاع</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm mb-2 text-gray-400 font-bold">مستوى الخطورة المبدئي</label>
+                  <select class="w-full px-4 py-3 rounded-lg" id="jsaRisk">
+                    <option>عالي (High Pressure / High Voltage)</option>
+                    <option>متوسط</option>
+                    <option>منخفض</option>
+                  </select>
+                </div>
+                <button onclick="app.generateJSA()" class="w-full btn-primary py-3.5 rounded-xl font-black text-black ripple">
+                  <span data-key="generate_jsa">إنشاء JSA + Blockchain Hash</span>
+                </button>
+              </div>
+            </div>
+            <div id="jsaResult" class="hidden glass rounded-xl p-6 border border-warning/30">
+              <div class="flex items-center justify-between mb-4">
+                <h4 class="font-black text-warning text-lg">Job Safety Analysis</h4>
+                <span class="px-2 py-1 rounded bg-warning/20 text-warning text-xs font-black">Pending Approval</span>
+              </div>
+              <div class="space-y-3 text-sm">
+                <div class="p-3 rounded-lg bg-black">
+                  <span class="font-black text-danger">الخطر الرئيسي:</span> <span class="text-white">تسرب هيدروليكي تحت ضغط عالي (4500 psi)</span>
+                </div>
+                <div class="p-3 rounded-lg bg-black">
+                  <span class="font-black text-warning">التأثير المحتمل:</span> <span class="text-white">إصابة بالرش الهيدروليكي أو الحريق</span>
+                </div>
+                <div class="p-3 rounded-lg bg-black">
+                  <span class="font-black text-success">إجراءات السيطرة:</span> <span class="text-white">عزل الضغط، ارتداء واقي الوجه، وجود طفاية حريق CO2</span>
+                </div>
+                <div class="p-3 rounded-lg bg-black">
+                  <span class="font-black text-primary">مسؤول HSE:</span> <span class="text-white">يجب الموافقة الإلكترونية قبل البدء</span>
+                </div>
+              </div>
+              <div class="mt-4 p-3 rounded-lg bg-purple/10 border border-purple/20">
+                <p class="text-xs text-purple font-black mb-1"><i class="fas fa-link mr-1"></i> Blockchain Audit Trail</p>
+                <p class="text-[10px] text-gray-400 blockchain-hash">Hash: 0x3a7f...9e2d | Nonce: 89201 | Signed: HSE-Officer-RIG001</p>
+              </div>
+              <div class="flex gap-3 mt-4">
+                <button onclick="app.sendJSA()" class="flex-1 py-3 rounded-xl bg-warning/20 text-warning font-black hover:bg-warning/30 transition">إرسال لمسؤول السلامة</button>
+                <button onclick="app.printReport()" class="px-4 py-3 rounded-xl border border-gray-500 text-gray-400 hover:bg-surfaceLight/20 transition"><i class="fas fa-print"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INVENTORY -->
+      <div id="page-inventory" class="page hidden fade-in">
+        <div class="mb-6">
+          <h2 class="text-2xl font-black mb-1 text-white" data-key="inventory_mgmt">إدارة المخزون الذكية</h2>
+          <p class="text-gray-400" data-key="inventory_desc">القطع الغيار، الطلبات العاجلة، والمخازن المجاورة</p>
+        </div>
+        <div class="glass rounded-xl p-6 mb-6">
+          <div class="flex gap-3 mb-5">
+            <div class="relative flex-1">
+              <i class="fas fa-search absolute right-3.5 top-3.5 text-gray-400"></i>
+              <input type="text" class="w-full pr-11 pl-4 py-3 rounded-lg" placeholder="ابحث برقم القطعة أو الاسم...">
+            </div>
+            <button class="px-5 py-3 rounded-lg bg-primary text-black font-black">بحث</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="text-gray-400 border-b border-gray-600/30">
+                  <th class="text-right py-3 px-3">رقم القطعة</th>
+                  <th class="text-right py-3 px-3">الوصف</th>
+                  <th class="text-right py-3 px-3">المخزون</th>
+                  <th class="text-right py-3 px-3">الموقع</th>
+                  <th class="text-right py-3 px-3">الحالة</th>
+                  <th class="text-right py-3 px-3">إجراء</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-600/20">
+                <tr class="hover:bg-surface/30 transition">
+                  <td class="py-3 px-3 font-black text-primary">HYD-S1-R1</td>
+                  <td class="py-3 px-3 text-white">Main Hydraulic Seal</td>
+                  <td class="py-3 px-3 font-black text-danger">0</td>
+                  <td class="py-3 px-3 text-xs text-gray-400">RIG-001 Store</td>
+                  <td class="py-3 px-3"><span class="px-2 py-1 rounded-lg text-xs bg-danger/20 text-danger font-black">نفذ</span></td>
+                  <td class="py-3 px-3"><button onclick="app.requestPart('HYD-S1-R1')" class="text-primary hover:underline text-xs font-black">طلب عاجل</button></td>
+                </tr>
+                <tr class="hover:bg-surface/30 transition">
+                  <td class="py-3 px-3 font-black text-primary">BRG-TD-88</td>
+                  <td class="py-3 px-3 text-white">Top Drive Bearing</td>
+                  <td class="py-3 px-3 font-black text-warning">3</td>
+                  <td class="py-3 px-3 text-xs text-gray-400">RIG-001 Store</td>
+                  <td class="py-3 px-3"><span class="px-2 py-1 rounded-lg text-xs bg-warning/20 text-warning font-black">منخفض</span></td>
+                  <td class="py-3 px-3"><button class="text-primary hover:underline text-xs font-black">إعادة طلب</button></td>
+                </tr>
+                <tr class="hover:bg-surface/30 transition">
+                  <td class="py-3 px-3 font-black text-primary">LUB-HD-02</td>
+                  <td class="py-3 px-3 text-white">Heavy Duty Lubricant</td>
+                  <td class="py-3 px-3 font-black text-success">45</td>
+                  <td class="py-3 px-3 text-xs text-gray-400">RIG-001 Store</td>
+                  <td class="py-3 px-3"><span class="px-2 py-1 rounded-lg text-xs bg-success/20 text-success font-black">متوفر</span></td>
+                  <td class="py-3 px-3">-</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="glass rounded-xl p-6">
+            <h3 class="font-black mb-4 text-white">المخازن المجاورة (Cross-Rig Inventory)</h3>
+            <div class="space-y-3">
+              <div class="p-4 rounded-xl bg-black flex justify-between items-center border border-success/20">
+                <div>
+                  <p class="font-black text-sm text-white">RIG-002 Warehouse</p>
+                  <p class="text-xs text-gray-400">المسافة: 12 كم • ETA: 2h</p>
+                </div>
+                <div class="text-right">
+                  <span class="text-success text-sm font-black block">HYD-S1-R1: 2 قطع</span>
+                  <button class="text-xs text-primary hover:underline mt-1">طلب نقل</button>
+                </div>
+              </div>
+              <div class="p-4 rounded-xl bg-black flex justify-between items-center border border-success/20">
+                <div>
+                  <p class="font-black text-sm text-white">Main Base Store</p>
+                  <p class="text-xs text-gray-400">المسافة: 45 كم • ETA: 6h</p>
+                </div>
+                <div class="text-right">
+                  <span class="text-success text-sm font-black block">HYD-S1-R1: 15 قطعة</span>
+                  <button class="text-xs text-primary hover:underline mt-1">طلب نقل</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="glass rounded-xl p-6">
+            <h3 class="font-black mb-4 text-white">طلبات الشراء العاجلة (PO Queue)</h3>
+            <div class="space-y-3">
+              <div class="p-4 rounded-xl bg-black border-l-4 border-danger">
+                <div class="flex justify-between mb-2">
+                  <span class="font-black text-sm text-white">PO-2026-0891</span>
+                  <span class="text-xs text-warning font-black">قيد المراجعة</span>
+                </div>
+                <p class="text-xs text-gray-400">HYD-S1-R1 × 5 units | $2,400</p>
+                <p class="text-xs text-gray-400">Requested: 2 hours ago</p>
+              </div>
+              <div class="p-4 rounded-xl bg-black border-l-4 border-primary">
+                <div class="flex justify-between mb-2">
+                  <span class="font-black text-sm text-white">PO-2026-0890</span>
+                  <span class="text-xs text-primary font-black">تمت الموافقة</span>
+                </div>
+                <p class="text-xs text-gray-400">LUB-HD-02 × 20 units | $850</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLLABORATION -->
+      <div id="page-collaboration" class="page hidden fade-in">
+        <div class="mb-6">
+          <h2 class="text-2xl font-black mb-1 text-white">التعاون المباشر | Real-Time Collaboration</h2>
+          <p class="text-gray-400">تواصل لحظي بين الميدان والمقر مع مشاركة الصور والتقارير</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 h-[calc(100vh-200px)]">
+          <div class="lg:col-span-2 glass rounded-xl p-0 flex flex-col overflow-hidden">
+            <div class="p-4 border-b border-gray-600/20 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center"><i class="fas fa-comments text-primary"></i></div>
+                <div>
+                  <p class="font-black text-sm text-white">RIG-001 Support Channel</p>
+                  <p class="text-xs text-gray-400">HQ Engineering Team + Field Technicians</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-1 rounded-full bg-success/20 text-success text-xs font-black">4 Online</span>
+              </div>
+            </div>
+            <div class="flex-1 overflow-y-auto p-4 space-y-4 hide-scrollbar" id="chatArea">
+              <div class="chat-bubble chat-ai">
+                <p class="font-black text-xs text-primary mb-1">HQ Engineer (Dr. Ahmed)</p>
+                <p class="text-white">تم استلام تقرير التشخيص #24. هل يمكنك إرسال صورة إضافية للمحور من زاوية 45 درجة؟</p>
+                <p class="text-[10px] text-gray-400 mt-1">17:20</p>
+              </div>
+              <div class="chat-bubble chat-user">
+                <p class="font-black text-xs text-primary mb-1">You (Field Tech)</p>
+                <p class="text-white">بالتأكيد، سألتقطها الآن.</p>
+                <p class="text-[10px] text-gray-400 mt-1">17:22</p>
+              </div>
+              <div class="chat-bubble chat-ai">
+                <p class="font-black text-xs text-primary mb-1">HQ Engineer (Dr. Ahmed)</p>
+                <p class="text-white">شكراً. بناءً على التحليل، نؤكد أن السبب هو الضغط المفرط. نرجو اتباع SOP-HYD-001 بدقة.</p>
+                <p class="text-[10px] text-gray-400 mt-1">17:25</p>
+              </div>
+              <div class="chat-bubble chat-user">
+                <p class="font-black text-xs text-primary mb-1">You (Field Tech)</p>
+                <p class="text-white">تم فهم ذلك. بدأت بعزل الضغط. سأرسل تحديثاً كل 15 دقيقة.</p>
+                <p class="text-[10px] text-gray-400 mt-1">17:30</p>
+              </div>
+            </div>
+            <div class="p-4 border-t border-gray-600/20">
+              <div class="flex gap-2">
+                <button class="p-3 rounded-lg bg-surfaceLight/30 text-gray-400 hover:bg-primary/20 hover:text-primary transition"><i class="fas fa-paperclip"></i></button>
+                <button class="p-3 rounded-lg bg-surfaceLight/30 text-gray-400 hover:bg-primary/20 hover:text-primary transition"><i class="fas fa-camera"></i></button>
+                <input type="text" class="flex-1 px-4 py-3 rounded-lg" placeholder="اكتب رسالة..." id="chatInput">
+                <button onclick="app.sendChat()" class="p-3 rounded-lg bg-primary text-black hover:bg-primary/80 transition"><i class="fas fa-paper-plane"></i></button>
+              </div>
+            </div>
+          </div>
+          <div class="space-y-5">
+            <div class="glass rounded-xl p-5">
+              <h3 class="font-black mb-4 text-white">المستخدمون المتصلون</h3>
+              <div class="space-y-3">
+                <div class="flex items-center gap-3 p-3 rounded-lg bg-black">
+                  <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-black">A</div>
+                  <div class="flex-1">
+                    <p class="font-black text-sm text-white">Dr. Ahmed (HQ)</p>
+                    <p class="text-xs text-gray-400">Senior Petroleum Engineer</p>
+                  </div>
+                  <div class="w-2 h-2 rounded-full bg-success"></div>
+                </div>
+                <div class="flex items-center gap-3 p-3 rounded-lg bg-black">
+                  <div class="w-10 h-10 rounded-full bg-warning/20 flex items-center justify-center text-warning font-black">M</div>
+                  <div class="flex-1">
+                    <p class="font-black text-sm text-white">Rig Manager</p>
+                    <p class="text-xs text-gray-400">Toolpusher - RIG-001</p>
+                  </div>
+                  <div class="w-2 h-2 rounded-full bg-success"></div>
+                </div>
+                <div class="flex items-center gap-3 p-3 rounded-lg bg-black">
+                  <div class="w-10 h-10 rounded-full bg-danger/20 flex items-center justify-center text-danger font-black">H</div>
+                  <div class="flex-1">
+                    <p class="font-black text-sm text-white">HSE Officer</p>
+                    <p class="text-xs text-gray-400">Safety - RIG-001</p>
+                  </div>
+                  <div class="w-2 h-2 rounded-full bg-success"></div>
+                </div>
+              </div>
+            </div>
+            <div class="glass rounded-xl p-5">
+              <h3 class="font-black mb-3 text-white">مشاركة التقارير</h3>
+              <div class="space-y-2">
+                <button class="w-full p-3 rounded-lg bg-black hover:bg-primary/10 transition text-right flex items-center gap-2">
+                  <i class="fas fa-file-pdf text-danger"></i>
+                  <span class="text-sm text-white">Diagnostic Report #24</span>
+                </button>
+                <button class="w-full p-3 rounded-lg bg-black hover:bg-primary/10 transition text-right flex items-center gap-2">
+                  <i class="fas fa-file-pdf text-warning"></i>
+                  <span class="text-sm text-white">JSA Report #12</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRAINING SIMULATOR -->
+      <div id="page-training" class="page hidden fade-in">
+        <div class="mb-6">
+          <h2 class="text-2xl font-black mb-1 text-white">محاكي التدريب | Training Simulator</h2>
+          <p class="text-gray-400">وضع تدريبي للفنيين الجدد: سيناريوهات عطل واقعية وتقييم الأداء</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 glass rounded-xl p-6">
+            <div class="flex items-center justify-between mb-6">
+              <h3 class="font-black text-lg text-white">السيناريو الحالي: Hydraulic Seal Failure</h3>
+              <span class="px-3 py-1 rounded-full bg-warning/20 text-warning text-xs font-black">Level: Intermediate</span>
+            </div>
+            <div class="p-6 rounded-xl bg-black border border-primary/20 mb-6">
+              <div class="flex items-start gap-4">
+                <div class="w-16 h-16 rounded-full bg-danger/20 flex items-center justify-center flex-shrink-0">
+                  <i class="fas fa-oil-can text-danger text-2xl"></i>
+                </div>
+                <div>
+                  <p class="font-black text-lg mb-2 text-white">الحالة: تسرب هيدروليكي مفاجئ</p>
+                  <p class="text-gray-400 text-sm mb-3">أثناء عملية الحفر، لاحظت تسرباً زيتياً كبيراً من الختم الرئيسي للمضخة الهيدروليكية. الضغط يقرأ 4500 psi (الحد المسموح 3000 psi).</p>
+                  <div class="flex gap-3">
+                    <span class="px-3 py-1 rounded-lg bg-danger/20 text-danger text-xs font-black">Pressure: 4500 psi</span>
+                    <span class="px-3 py-1 rounded-lg bg-warning/20 text-warning text-xs font-black">Temp: 68°C</span>
+                    <span class="px-3 py-1 rounded-lg bg-primary/20 text-primary text-xs font-black">Leak Rate: High</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <h4 class="font-black mb-4 text-white">ما هي خطوتك الأولى؟</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <button onclick="app.trainingAnswer('correct')" class="p-4 rounded-xl bg-black hover:bg-success/10 border border-gray-600/30 hover:border-success/30 transition text-right">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-full bg-success/20 flex items-center justify-center text-success font-black">A</div>
+                  <div class="text-sm text-white">عزل النظام وتفريغ الضغط فوراً</div>
+                </div>
+              </button>
+              <button onclick="app.trainingAnswer('wrong')" class="p-4 rounded-xl bg-black hover:bg-danger/10 border border-gray-600/30 hover:border-danger/30 transition text-right">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-full bg-danger/20 flex items-center justify-center text-danger font-black">B</div>
+                  <div class="text-sm text-white">محاولة إصلاح الختم أثناء تشغيل المضخة</div>
+                </div>
+              </button>
+              <button onclick="app.trainingAnswer('wrong')" class="p-4 rounded-xl bg-black hover:bg-danger/10 border border-gray-600/30 hover:border-danger/30 transition text-right">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-full bg-danger/20 flex items-center justify-center text-danger font-black">C</div>
+                  <div class="text-sm text-white">تقليل سرعة الحفر فقط</div>
+                </div>
+              </button>
+              <button onclick="app.trainingAnswer('wrong')" class="p-4 rounded-xl bg-black hover:bg-danger/10 border border-gray-600/30 hover:border-danger/30 transition text-right">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-full bg-danger/20 flex items-center justify-center text-danger font-black">D</div>
+                  <div class="text-sm text-white">الاستمرار في العمل حتى نهاية الوردية</div>
+                </div>
+              </button>
+            </div>
+            <div id="trainingFeedback" class="hidden mt-4 p-4 rounded-xl bg-success/10 border border-success/30">
+              <p class="text-success font-black"><i class="fas fa-check-circle mr-2"></i> إجابة صحيحة!</p>
+              <p class="text-sm text-gray-400 mt-1">عزل الضغط هو الإجراء الأول والأهم في أي عملية صيانة هيدروليكية. نقاط +50</p>
+            </div>
+          </div>
+          <div class="space-y-5">
+            <div class="glass rounded-xl p-6">
+              <h3 class="font-black mb-4 text-white">تقدم التدريب</h3>
+              <div class="space-y-4">
+                <div>
+                  <div class="flex justify-between text-sm mb-1"><span class="text-white">المستوى العام</span><span class="text-primary font-black">Level 3</span></div>
+                  <div class="w-full bg-surfaceLight/30 rounded-full h-2"><div class="bg-primary h-2 rounded-full" style="width:65%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-sm mb-1"><span class="text-white">السيناريوهات المكتملة</span><span class="text-success font-black">12/20</span></div>
+                  <div class="w-full bg-surfaceLight/30 rounded-full h-2"><div class="bg-success h-2 rounded-full" style="width:60%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-sm mb-1"><span class="text-white">دقة الإجابات</span><span class="text-warning font-black">88%</span></div>
+                  <div class="w-full bg-surfaceLight/30 rounded-full h-2"><div class="bg-warning h-2 rounded-full" style="width:88%"></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="glass rounded-xl p-6">
+              <h3 class="font-black mb-3 text-white">الشارات (Achievements)</h3>
+              <div class="grid grid-cols-3 gap-2">
+                <div class="p-2 rounded-lg bg-black text-center">
+                  <i class="fas fa-medal text-warning text-xl mb-1"></i>
+                  <p class="text-[10px] text-gray-400">Speedster</p>
+                </div>
+                <div class="p-2 rounded-lg bg-black text-center">
+                  <i class="fas fa-shield-alt text-primary text-xl mb-1"></i>
+                  <p class="text-[10px] text-gray-400">Safety First</p>
+                </div>
+                <div class="p-2 rounded-lg bg-black text-center opacity-40">
+                  <i class="fas fa-brain text-purple text-xl mb-1"></i>
+                  <p class="text-[10px] text-gray-400">AI Master</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- REPORTS -->
+      <div id="page-reports" class="page hidden fade-in">
+        <div class="mb-6">
+          <h2 class="text-2xl font-black mb-1 text-white" data-key="reports">التقارير التقنية والتدقيق</h2>
+          <p class="text-gray-400">تقارير التشخيص، JSA، Blockchain Audit Trail</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="glass rounded-xl p-5 hover:border-primary/50 transition cursor-pointer" onclick="app.viewReport('diag')">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-12 h-12 rounded-xl bg-danger/20 flex items-center justify-center"><i class="fas fa-file-pdf text-danger text-xl"></i></div>
+              <div>
+                <p class="font-black text-sm text-white">Diagnostic Report #24</p>
+                <p class="text-xs text-gray-400">2026-06-18 | RIG-001</p>
+              </div>
+            </div>
+            <p class="text-xs text-gray-400">Main Seal Breach - Critical</p>
+            <div class="mt-3 pt-3 border-t border-gray-600/20 flex items-center gap-2">
+              <i class="fas fa-link text-[10px] text-purple"></i>
+              <span class="text-[10px] text-gray-400 blockchain-hash">0x8f3a...2e9d</span>
+            </div>
+          </div>
+          <div class="glass rounded-xl p-5 hover:border-primary/50 transition cursor-pointer" onclick="app.viewReport('jsa')">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-12 h-12 rounded-xl bg-warning/20 flex items-center justify-center"><i class="fas fa-file-pdf text-warning text-xl"></i></div>
+              <div>
+                <p class="font-black text-sm text-white">JSA Report #12</p>
+                <p class="text-xs text-gray-400">2026-06-17 | RIG-001</p>
+              </div>
+            </div>
+            <p class="text-xs text-gray-400">High Pressure Hydraulic Work</p>
+            <div class="mt-3 pt-3 border-t border-gray-600/20 flex items-center gap-2">
+              <i class="fas fa-link text-[10px] text-purple"></i>
+              <span class="text-[10px] text-gray-400 blockchain-hash">0x3a7f...9e2d</span>
+            </div>
+          </div>
+          <div class="glass rounded-xl p-5 hover:border-primary/50 transition cursor-pointer" onclick="app.viewReport('maint')">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center"><i class="fas fa-file-pdf text-primary text-xl"></i></div>
+              <div>
+                <p class="font-black text-sm text-white">Maintenance Log</p>
+                <p class="text-xs text-gray-400">2026-06-15 | RIG-001</p>
+              </div>
+            </div>
+            <p class="text-xs text-gray-400">Monthly Inspection Summary</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div id="page-settings" class="page hidden fade-in">
+        <div class="mb-6">
+          <h2 class="text-2xl font-black mb-1 text-white" data-key="settings">إعدادات المنظومة المتكاملة</h2>
+          <p class="text-gray-400" data-key="settings_desc">الشركة، العلامة التجارية، المستخدمين، والأمان</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="glass rounded-xl p-6">
+            <h3 class="font-black mb-5 flex items-center gap-2 text-lg text-white"><i class="fas fa-building text-primary"></i> <span data-key="company_profile">ملف الشركة والعلامة التجارية</span></h3>
+            <form onsubmit="app.saveSettings(event)" class="space-y-5">
+              <div>
+                <label class="block text-sm mb-2 text-gray-400 font-bold">اسم الشركة</label>
+                <input type="text" id="settingCompanyName" class="w-full px-4 py-3 rounded-lg">
+              </div>
+              <div>
+                <label class="block text-sm mb-2 text-gray-400 font-bold">معرف المنصة</label>
+                <input type="text" id="settingRigId" class="w-full px-4 py-3 rounded-lg">
+              </div>
+              <div>
+                <label class="block text-sm mb-2 text-gray-400 font-bold">اللون الرئيسي (White-Label)</label>
+                <div class="flex gap-3">
+                  <button type="button" onclick="app.setBrandColor('#00d4ff')" class="w-10 h-10 rounded-full bg-[#00d4ff] ring-2 ring-white shadow-lg shadow-[#00d4ff]/30"></button>
+                  <button type="button" onclick="app.setBrandColor('#ff3b30')" class="w-10 h-10 rounded-full bg-[#ff3b30] shadow-lg shadow-[#ff3b30]/30"></button>
+                  <button type="button" onclick="app.setBrandColor('#ffab00')" class="w-10 h-10 rounded-full bg-[#ffab00] shadow-lg shadow-[#ffab00]/30"></button>
+                  <button type="button" onclick="app.setBrandColor('#b388ff')" class="w-10 h-10 rounded-full bg-[#b388ff] shadow-lg shadow-[#b388ff]/30"></button>
+                </div>
+              </div>
+              <div class="p-4 rounded-xl bg-primary/10 border border-primary/30">
+                <p class="text-xs text-gray-400 leading-relaxed">White-Labeling: عند الحفظ، ستتغير واجهة النظام بالكامل (الشعار، الألوان، التقارير PDF) لتناسب هوية الشركة العميلة.</p>
+              </div>
+              <button type="submit" class="w-full btn-primary py-3.5 rounded-xl font-black text-black ripple">
+                <span data-key="save_changes">حفظ التغييرات</span>
+              </button>
+            </form>
+          </div>
+          <div class="space-y-6">
+            <div class="glass rounded-xl p-6">
+              <h3 class="font-black mb-5 flex items-center gap-2 text-lg text-white"><i class="fas fa-users-cog text-primary"></i> <span data-key="user_management">إدارة المستخدمين (RBAC)</span></h3>
+              <div class="space-y-3">
+                <div class="p-4 rounded-xl bg-black flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-black">A</div>
+                    <div>
+                      <p class="font-black text-sm text-white">Admin User</p>
+                      <p class="text-xs text-gray-400">HQ Administrator | Full Access</p>
+                    </div>
+                  </div>
+                  <span class="px-3 py-1 rounded-lg text-xs bg-primary/20 text-primary font-black">Admin</span>
+                </div>
+                <div class="p-4 rounded-xl bg-black flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-warning/20 flex items-center justify-center text-warning font-black">M</div>
+                    <div>
+                      <p class="font-black text-sm text-white">Rig Manager</p>
+                      <p class="text-xs text-gray-400">Toolpusher | Approve + View</p>
+                    </div>
+                  </div>
+                  <span class="px-3 py-1 rounded-lg text-xs bg-warning/20 text-warning font-black">Manager</span>
+                </div>
+                <div class="p-4 rounded-xl bg-black flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-danger/20 flex items-center justify-center text-danger font-black">H</div>
+                    <div>
+                      <p class="font-black text-sm text-white">HSE Officer</p>
+                      <p class="text-xs text-gray-400">Safety | JSA + CAT 4</p>
+                    </div>
+                  </div>
+                  <span class="px-3 py-1 rounded-lg text-xs bg-danger/20 text-danger font-black">HSE</span>
+                </div>
+              </div>
+              <button class="w-full mt-4 py-3 rounded-xl border-2 border-primary text-primary font-black hover:bg-primary/10 transition">
+                <i class="fas fa-plus mr-2"></i> إضافة مستخدم جديد
+              </button>
+            </div>
+            <div class="glass rounded-xl p-6">
+              <h3 class="font-black mb-4 text-white">الأمان والامتثال</h3>
+              <div class="space-y-3">
+                <div class="flex items-center justify-between p-3 rounded-lg bg-black">
+                  <span class="text-sm text-white">Blockchain Audit Trail</span>
+                  <span class="px-2 py-1 rounded bg-success/20 text-success text-xs font-black">مفعل</span>
+                </div>
+                <div class="flex items-center justify-between p-3 rounded-lg bg-black">
+                  <span class="text-sm text-white">End-to-End Encryption</span>
+                  <span class="px-2 py-1 rounded bg-success/20 text-success text-xs font-black">AES-256</span>
+                </div>
+                <div class="flex items-center justify-between p-3 rounded-lg bg-black">
+                  <span class="text-sm text-white">Offline Edge AI</span>
+                  <span class="px-2 py-1 rounded bg-success/20 text-success text-xs font-black">Active</span>
+                </div>
+                <div class="flex items-center justify-between p-3 rounded-lg bg-black">
+                  <span class="text-sm text-white">Local Database (IndexedDB)</span>
+                  <span class="px-2 py-1 rounded bg-success/20 text-success text-xs font-black">Connected</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- REPORT MODAL -->
+<div id="reportModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
+  <div class="glass-strong rounded-xl w-full max-w-3xl max-h-[92vh] overflow-y-auto p-6 neon-border">
+    <div class="flex justify-between items-center mb-6 no-print">
+      <h3 class="text-2xl font-black text-white">تقرير تشخيصي | Diagnostic Report</h3>
+      <button onclick="app.closeModal('reportModal')" class="p-2 hover:bg-surfaceLight/30 rounded-lg transition"><i class="fas fa-times text-lg text-white"></i></button>
+    </div>
+    <div class="space-y-5" id="reportContent">
+      <div class="p-5 rounded-xl bg-black border border-primary/20">
+        <div class="grid grid-cols-2 gap-4">
+          <div class="flex justify-between"><span class="font-black text-gray-400">Report ID:</span><span class="text-primary font-black">RPT-2026-024</span></div>
+          <div class="flex justify-between"><span class="font-black text-gray-400">Date:</span><span class="text-white">2026-06-18 17:35</span></div>
+          <div class="flex justify-between"><span class="font-black text-gray-400">Rig:</span><span class="text-white" id="reportRigId">RIG-001</span></div>
+          <div class="flex justify-between"><span class="font-black text-gray-400">Technician:</span><span class="text-white">Field Engineer</span></div>
+        </div>
+      </div>
+      <div class="p-5 rounded-xl bg-danger/10 border border-danger/30">
+        <h4 class="font-black text-danger mb-2">Detected Fault / العطل المكتشف</h4>
+        <p class="font-black text-lg text-white">Main Seal Breach (HYD-S1-R1)</p>
+        <p class="text-sm text-gray-400">Confidence: 98.2% | Severity: Critical | IoT Fusion: Confirmed</p>
+      </div>
+      <div class="p-5 rounded-xl bg-black">
+        <h4 class="font-black text-primary mb-3">Root Cause Analysis</h4>
+        <p class="text-sm leading-relaxed text-white">Excessive operating pressure (4500 psi vs 3000 psi rated) combined with shaft misalignment of 0.8mm caused premature seal failure. Thermal imaging confirmed hotspot at 68.5°C. Acoustic emission detected bearing noise at 82dB.</p>
+      </div>
+      <div class="p-5 rounded-xl bg-black">
+        <h4 class="font-black text-primary mb-3">Recommended Actions</h4>
+        <ol class="list-decimal list-inside text-sm space-y-2 text-white">
+          <li>Isolate hydraulic system and depressurize to 0 psi</li>
+          <li>Remove damaged seal assembly using approved tools</li>
+          <li>Inspect shaft and housing for scoring (borescope check)</li>
+          <li>Install new seal HYD-S1-R1 with LUB-HD-02 lubrication</li>
+          <li>Realign shaft to within 0.05mm tolerance</li>
+          <li>Pressure test at 3500 psi for 30 minutes</li>
+        </ol>
+      </div>
+      <div class="p-5 rounded-xl bg-purple/10 border border-purple/20">
+        <h4 class="font-black text-purple mb-2"><i class="fas fa-link mr-2"></i>Blockchain Audit Record</h4>
+        <p class="text-sm text-gray-400">This report has been hashed and recorded on the internal audit blockchain for compliance.</p>
+        <p class="text-xs text-gray-400 mt-2 blockchain-hash">Block: 89201 | Hash: 0x8f3a2e...9d4c | Prev: 0x7b1c...4f2a | Nonce: 48291 | Signed: RIG-001-HSE</p>
+      </div>
+    </div>
+    <div class="flex gap-3 mt-6 no-print">
+      <button onclick="app.printReport()" class="flex-1 py-3.5 rounded-xl border-2 border-primary text-primary font-black hover:bg-primary/10 transition">
+        <i class="fas fa-print mr-2"></i> طباعة / Print
+      </button>
+      <button onclick="app.downloadPDF()" class="flex-1 btn-primary py-3.5 rounded-xl font-black text-black ripple">
+        <i class="fas fa-download mr-2"></i> تحميل PDF
+      </button>
+      <button onclick="app.closeModal('reportModal')" class="px-6 py-3.5 rounded-xl border border-gray-500 text-gray-400 hover:bg-surfaceLight/20 transition">
+        إغلاق
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- SOS MODAL -->
+<div id="sosModal" class="hidden fixed inset-0 z-[55] flex items-center justify-center bg-black/80 p-4 backdrop-blur-md">
+  <div class="glass-strong rounded-2xl w-full max-w-md p-8 border-2 border-danger neon-border text-center">
+    <div class="w-24 h-24 rounded-full bg-danger/20 flex items-center justify-center mx-auto mb-6 animate-pulse">
+      <i class="fas fa-exclamation-triangle text-5xl text-danger"></i>
+    </div>
+    <h2 class="text-3xl font-black text-danger mb-2">SOS EMERGENCY</h2>
+    <p class="text-gray-400 mb-6">سيتم إرسال إشعار فوري مع GPS والصورة لجميع المسؤولين</p>
+    <div class="space-y-3 mb-6">
+      <div class="p-3 rounded-lg bg-black text-left text-sm text-white">
+        <i class="fas fa-map-marker-alt text-danger mr-2"></i> GPS: 28.0339° N, 1.6596° E
+      </div>
+      <div class="p-3 rounded-lg bg-black text-left text-sm text-white">
+        <i class="fas fa-camera text-danger mr-2"></i> Last Image: Diagnostic #24 attached
+      </div>
+      <div class="p-3 rounded-lg bg-black text-left text-sm text-white">
+        <i class="fas fa-users text-danger mr-2"></i> Notifying: HQ, HSE, Rig Manager
+      </div>
+    </div>
+    <div class="flex gap-3">
+      <button onclick="app.confirmSOS()" class="flex-1 btn-danger py-4 rounded-xl font-black text-white text-lg ripple">CONFIRM SEND</button>
+      <button onclick="app.closeModal('sosModal')" class="px-6 py-4 rounded-xl border border-gray-500 text-gray-400 hover:bg-surfaceLight/20 transition">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="fixed bottom-5 left-5 right-5 lg:left-auto lg:right-5 lg:w-96 transform translate-y-24 transition-transform duration-300 z-50">
+  <div class="glass-strong rounded-xl p-4 flex items-center gap-4 neon-border">
+    <i class="fas fa-check-circle text-success text-2xl" id="toastIcon"></i>
+    <div>
+      <p class="font-black text-sm text-white" id="toastTitle">تم بنجاح</p>
+      <p class="text-xs text-gray-400" id="toastMessage">تمت العملية بنجاح</p>
+    </div>
+  </div>
+</div>
+
+<script>
+// LOCAL DATABASE (IndexedDB Simulation via localStorage)
+const localDB = {
+  dbName: 'RigMasterDB',
+  version: 1,
+
+  init() {
+    if (!localStorage.getItem('rigmaster_setup')) {
+      localStorage.setItem('rigmaster_setup', JSON.stringify({}));
+    }
+    if (!localStorage.getItem('rigmaster_diagnoses')) {
+      localStorage.setItem('rigmaster_diagnoses', JSON.stringify([]));
+    }
+    if (!localStorage.getItem('rigmaster_reports')) {
+      localStorage.setItem('rigmaster_reports', JSON.stringify([]));
+    }
+    if (!localStorage.getItem('rigmaster_inventory')) {
+      localStorage.setItem('rigmaster_inventory', JSON.stringify([]));
+    }
+    console.log('LocalDB Initialized');
+  },
+
+  saveSetup(data) {
+    localStorage.setItem('rigmaster_setup', JSON.stringify(data));
+  },
+
+  getSetup() {
+    return JSON.parse(localStorage.getItem('rigmaster_setup') || '{}');
+  },
+
+  addDiagnosis(data) {
+    const diagnoses = JSON.parse(localStorage.getItem('rigmaster_diagnoses') || '[]');
+    diagnoses.push({...data, id: Date.now(), timestamp: new Date().toISOString()});
+    localStorage.setItem('rigmaster_diagnoses', JSON.stringify(diagnoses));
+  },
+
+  getDiagnoses() {
+    return JSON.parse(localStorage.getItem('rigmaster_diagnoses') || '[]');
+  },
+
+  addReport(data) {
+    const reports = JSON.parse(localStorage.getItem('rigmaster_reports') || '[]');
+    reports.push({...data, id: Date.now(), timestamp: new Date().toISOString()});
+    localStorage.setItem('rigmaster_reports', JSON.stringify(reports));
+  },
+
+  getReports() {
+    return JSON.parse(localStorage.getItem('rigmaster_reports') || '[]');
+  }
+};
+
+const translations = {
+  ar: {
+    dashboard:"لوحة التحكم", ai_diagnosis:"التشخيص الذكي + AR", advisor:"الحلول والتنبؤ",
+    knowledge:"القاموس والمعرفة", hse:"السلامة والامتثال", inventory:"المخزون والقطع",
+    reports:"التقارير", settings:"الإعدادات", support:"الدعم الفني 24/7",
+    welcome:"مرحباً بك في RigMaster Pro", dashboard_desc:"نظرة عامة شاملة على المنصة والأنظمة المتصلة",
+    total_diagnoses:"التشخيصات", critical_faults:"أعطال حرجة", pending_parts:"طلبات قطع",
+    uptime:"زمن التشغيل", recent_activity:"النشاط الأخير", alerts:"التنبيهات الذكية",
+    company_setup:"إعداد المنظومة", setup_desc:"أدخل بيانات منصة الحفر والشركة لبدء التشخيص الذكي",
+    company_name:"اسم الشركة", rig_id:"معرف المنصة", specialization:"التخصص",
+    user_role:"الدور الوظيفي", start_system:"تشغيل المنظومة وحفظ البيانات",
+    ai_visual_diagnosis:"التشخيص البصري الذكي + AR", diagnosis_desc:"صور المعدة بالكاميرا أو ارفع ملفاً للتحليل الفوري مع الواقع المعزز",
+    capture_or_upload:"التقط صورة أو ارفع ملفاً", capture:"التقاط", upload:"رفع",
+    analyzing:"جارٍ التحليل بالذكاء الاصطناعي...", analysis_results:"نتائج التحليل الذكي", waiting_analysis:"في انتظار الصورة للتحليل العميق...",
+    detected_fault:"العطل المكتشف", confidence:"ثقة", severity:"مستوى الخطورة",
+    failure_probability:"احتمالية العطل خلال 7 أيام", root_cause:"السبب الجذري المحتمل (Root Cause):",
+    recommended_actions:"الخطوات المقترحة:", generate_report:"إنشاء تقرير تشخيصي",
+    voice_note:"ملاحظة صوتية", advisor_module:"وحدة الحلول والتنبؤ المتقدمة",
+    advisor_desc:"الحلول المقترحة، تقديرات التوقف، وإدارة القطع",
+    solution_steps:"خطوات الحل المفصلة", downtime_calc:"مقياس فوري لتكلفة التوقف (Real-Time Downtime Cost Tracker)",
+    spare_parts:"القطع المطلوبة", create_po:"إنشاء أمر شراء (PO)",
+    cat4_alert:"تنبيه CAT 4 - إلزامي", initiate_inspection:"بدء الفحص الإلزامي + Blockchain",
+    knowledge_base:"قاعدة المعرفة والقاموس التقني", knowledge_desc:"البحث في الدلائل، المخططات الذكية، ومصطلحات الحفر",
+    sop_manuals:"دلائل التشغيل المعتمدة (SOPs)", schematics:"المخططات الذكية (P&ID + Electrical)",
+    oilfield_dict:"قاموس الحفر ثنائي اللغة", ppe_check:"فحص معدات الحماية (PPE) بالذكاء الاصطناعي",
+    scan_ppe:"فحص PPE بالكاميرا", hse_module:"السلامة والامتثال (HSE + Blockchain)",
+    hse_desc:"فحص PPE، تحليل مخاطر العمل، وسجل التدقيق غير القابل للتعديل",
+    jsa_generator:"مولد JSA الآمن (Job Safety Analysis)", generate_jsa:"إنشاء JSA + Blockchain Hash",
+    inventory_mgmt:"إدارة المخزون الذكية", inventory_desc:"القطع الغيار، الطلبات العاجلة، والمخازن المجاورة",
+    company_profile:"ملف الشركة والعلامة التجارية", user_management:"إدارة المستخدمين (RBAC)",
+    save_changes:"حفظ التغييرات", settings_desc:"الشركة، العلامة التجارية، المستخدمين، والأمان",
+    sos:"SOS طوارئ", security_note:"الأمان والامتثال", security_desc:"جميع البيانات مشفرة. سجل التدقيق (Blockchain) مفعل تلقائياً. قاعدة البيانات المحلية (IndexedDB) تضمن العمل Offline.",
+    multi_rig:"مركز القيادة المتعدد", predictive_cal:"التقويم التنبؤي",
+    edge_ai_msg:"أنت تعمل الآن بكفاءة الذكاء الاصطناعي المحلي (Edge AI) - سيتم مزامنة البيانات تلقائياً عند الاتصال"
+  },
+  en: {
+    dashboard:"Dashboard", ai_diagnosis:"AI Diagnosis + AR", advisor:"Advisor & Prediction",
+    knowledge:"Knowledge & Dictionary", hse:"Safety & Compliance", inventory:"Inventory & Parts",
+    reports:"Reports", settings:"Settings", support:"24/7 Technical Support",
+    welcome:"Welcome to RigMaster Pro", dashboard_desc:"Comprehensive overview of rig and connected systems",
+    total_diagnoses:"Diagnoses", critical_faults:"Critical Faults", pending_parts:"Pending Parts",
+    uptime:"Uptime", recent_activity:"Recent Activity", alerts:"Smart Alerts",
+    company_setup:"System Setup", setup_desc:"Enter rig and company data to start smart diagnosis",
+    company_name:"Company Name", rig_id:"Rig ID", specialization:"Specialization",
+    user_role:"User Role", start_system:"Launch & Save System",
+    ai_visual_diagnosis:"AI Visual Diagnosis + AR", diagnosis_desc:"Capture or upload equipment images for instant AR analysis",
+    capture_or_upload:"Capture or Upload", capture:"Capture", upload:"Upload",
+    analyzing:"AI Analyzing...", analysis_results:"AI Analysis Results", waiting_analysis:"Waiting for deep image analysis...",
+    detected_fault:"Detected Fault", confidence:"Confidence", severity:"Severity Level",
+    failure_probability:"Failure Probability (7 days)", root_cause:"Likely Root Cause:",
+    recommended_actions:"Recommended Actions:", generate_report:"Generate Diagnostic Report",
+    voice_note:"Voice Note", advisor_module:"Advanced Advisor & Prediction",
+    advisor_desc:"Recommended solutions, downtime estimates, and parts management",
+    solution_steps:"Detailed Solution Steps", downtime_calc:"Real-Time Downtime Cost Tracker",
+    spare_parts:"Required Spare Parts", create_po:"Create Purchase Order (PO)",
+    cat4_alert:"CAT 4 Alert - Mandatory", initiate_inspection:"Initiate Inspection + Blockchain",
+    knowledge_base:"Knowledge Base & Dictionary", knowledge_desc:"Search manuals, smart schematics, and oilfield terms",
+    sop_manuals:"Approved SOP Manuals", schematics:"Smart Schematics (P&ID + Electrical)",
+    oilfield_dict:"Bilingual Oilfield Dictionary", ppe_check:"AI PPE Verification",
+    scan_ppe:"Scan PPE with Camera", hse_module:"HSE & Compliance (Blockchain)",
+    hse_desc:"PPE check, job hazard analysis, and immutable audit trail",
+    jsa_generator:"Secure JSA Generator", generate_jsa:"Generate JSA + Blockchain Hash",
+    inventory_mgmt:"Smart Inventory Management", inventory_desc:"Spare parts, urgent orders, and cross-rig warehouses",
+    company_profile:"Company Profile & Branding", user_management:"User Management (RBAC)",
+    save_changes:"Save Changes", settings_desc:"Company, branding, users, and security",
+    sos:"SOS Emergency", security_note:"Security & Compliance", security_desc:"All data encrypted. Blockchain audit trail auto-enabled. Local database (IndexedDB) ensures Offline operation.",
+    multi_rig:"Multi-Rig Command Center", predictive_cal:"Predictive Calendar",
+    edge_ai_msg:"You are now operating with local Edge AI efficiency - Data will auto-sync when connected"
+  }
+};
+
+const app = {
+  lang: 'ar',
+  isOnline: true,
+  currentPage: 'dashboard',
+  brandColor: '#00d4ff',
+
+  init() {
+    localDB.init();
+    setTimeout(() => {
+      document.getElementById('splashScreen').classList.add('hidden');
+      document.getElementById('loginScreen').classList.remove('hidden');
+    }, 2500);
+    this.updateConnectionUI();
+    const navClone = document.querySelector('aside nav').innerHTML;
+    document.getElementById('mobileNav').innerHTML = navClone;
+  },
+
+  setLang(l) {
+    this.lang = l;
+    document.documentElement.lang = l;
+    document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+    this.translate();
+    document.getElementById('splashScreen').classList.add('hidden');
+    document.getElementById('loginScreen').classList.remove('hidden');
+  },
+
+  toggleLang() {
+    this.lang = this.lang === 'ar' ? 'en' : 'ar';
+    document.documentElement.lang = this.lang;
+    document.documentElement.dir = this.lang === 'ar' ? 'rtl' : 'ltr';
+    this.translate();
+  },
+
+  translate() {
+    document.querySelectorAll('[data-key]').forEach(el => {
+      const key = el.getAttribute('data-key');
+      if (translations[this.lang][key]) el.textContent = translations[this.lang][key];
+    });
+  },
+
+  completeSetup(e) {
+    e.preventDefault();
+    const setupData = {
+      company: document.getElementById('companyName').value,
+      rigId: document.getElementById('rigId').value,
+      rigCount: document.getElementById('rigCount').value,
+      address: document.getElementById('companyAddress').value,
+      specialization: document.getElementById('specialization').value,
+      role: document.getElementById('userRole').value,
+      phones: {
+        maintenance: document.getElementById('phoneMaintenance').value,
+        accounting: document.getElementById('phoneAccounting').value,
+        medical: document.getElementById('phoneMedical').value,
+        emergency: document.getElementById('phoneEmergency').value,
+        catering: document.getElementById('phoneCatering').value,
+        safety: document.getElementById('phoneSafety').value,
+        insurance: document.getElementById('phoneInsurance').value,
+        logistics: document.getElementById('phoneLogistics').value,
+        support: document.getElementById('phoneSupport').value
+      }
+    };
+
+    localDB.saveSetup(setupData);
+
+    document.getElementById('headerCompany').textContent = setupData.company;
+    document.getElementById('headerRig').textContent = setupData.rigId;
+    document.getElementById('reportRigId').textContent = setupData.rigId;
+    document.getElementById('userAvatar').textContent = setupData.role[0].toUpperCase();
+    document.getElementById('settingCompanyName').value = setupData.company;
+    document.getElementById('settingRigId').value = setupData.rigId;
+
+    document.getElementById('loginScreen').classList.add('hidden');
+    document.getElementById('mainApp').classList.remove('hidden');
+    this.showToast('System Ready', 'RigMaster Pro V3.2 is now operational. Local DB active.');
+  },
+
+  navigate(page) {
+    document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+    document.getElementById('page-' + page).classList.remove('hidden');
+    document.querySelectorAll('.nav-item').forEach(n => {
+      n.classList.remove('bg-primary/10','border-r-2','border-primary');
+    });
+    document.querySelectorAll(`[data-page="${page}"]`).forEach(n => {
+      n.classList.add('bg-primary/10','border-r-2','border-primary');
+    });
+    this.currentPage = page;
+    if (window.innerWidth < 1024) this.toggleSidebar();
+  },
+
+  toggleSidebar() {
+    const sidebar = document.getElementById('mobileSidebar');
+    const overlay = document.getElementById('mobileOverlay');
+    if (sidebar.classList.contains('translate-x-full')) {
+      sidebar.classList.remove('translate-x-full');
+      overlay.classList.remove('hidden');
+    } else {
+      sidebar.classList.add('translate-x-full');
+      overlay.classList.add('hidden');
+    }
+  },
+
+  toggleOfflineMode() {
+    this.isOnline = !this.isOnline;
+    this.updateConnectionUI();
+    const banner = document.getElementById('offlineBanner');
+    if (!this.isOnline) {
+      banner.classList.remove('hidden');
+      this.showToast('Offline Mode', 'Edge AI active - Local DB operational - Auto-sync queued');
+    } else {
+      banner.classList.add('hidden');
+      this.showToast('Online Mode', 'Connected to cloud services - Syncing local data...');
+    }
+  },
+
+  updateConnectionUI() {
+    const dot = document.getElementById('connectionStatus');
+    const text = document.getElementById('connectionText');
+    const icon = document.getElementById('wifiIcon');
+    if (this.isOnline) {
+      dot.className = 'status-dot status-online';
+      text.textContent = 'Online';
+      text.className = 'text-xs font-black text-success';
+      icon.className = 'fas fa-wifi text-success';
+    } else {
+      dot.className = 'status-dot status-offline';
+      text.textContent = 'Offline';
+      text.className = 'text-xs font-black text-danger';
+      icon.className = 'fas fa-wifi-slash text-danger';
+    }
+  },
+
+  setImagingMode(mode) {
+    const modes = {rgb:'btnRgb',thermal:'btnThermal',ar:'btnAr'};
+    Object.keys(modes).forEach(m => {
+      const btn = document.getElementById(modes[m]);
+      if (m === mode) btn.className = 'px-4 py-2 rounded-md text-sm font-black bg-primary text-black transition';
+      else btn.className = 'px-4 py-2 rounded-md text-sm font-black text-gray-400 hover:text-white transition';
+    });
+
+    const preview = document.getElementById('cameraPreview');
+    const thermal = document.getElementById('thermalPreview');
+    const ar = document.getElementById('arOverlay');
+    const placeholder = document.getElementById('cameraPlaceholder');
+
+    if (mode === 'thermal') {
+      placeholder.classList.add('hidden');
+      preview.classList.add('hidden');
+      thermal.classList.remove('hidden');
+    } else if (mode === 'ar') {
+      placeholder.classList.add('hidden');
+      preview.classList.remove('hidden');
+      thermal.classList.add('hidden');
+      ar.classList.remove('hidden');
+      document.getElementById('previewImage').src = 'https://images.unsplash.com/photo-1581093458791-9f3c3900df4b?w=800&auto=format&fit=crop&q=80';
+    } else {
+      ar.classList.add('hidden');
+      thermal.classList.add('hidden');
+      if (!preview.classList.contains('hidden') && document.getElementById('previewImage').src) {
+        // Keep preview
+      } else {
+        preview.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+      }
+    }
+  },
+
+  simulateCapture() {
+    const placeholder = document.getElementById('cameraPlaceholder');
+    const preview = document.getElementById('cameraPreview');
+    const scan = document.getElementById('scanOverlay');
+    const ar = document.getElementById('arOverlay');
+    const analysisEmpty = document.getElementById('analysisEmpty');
+    const analysisResult = document.getElementById('analysisResult');
+
+    placeholder.classList.add('hidden');
+    preview.classList.remove('hidden');
+    document.getElementById('thermalPreview').classList.add('hidden');
+    document.getElementById('previewImage').src = 'https://images.unsplash.com/photo-1581093458791-9f3c3900df4b?w=800&auto=format&fit=crop&q=80';
+
+    setTimeout(() => scan.classList.remove('hidden'), 400);
+    setTimeout(() => {
+      scan.classList.add('hidden');
+      ar.classList.remove('hidden');
+    }, 2500);
+    setTimeout(() => {
+      analysisEmpty.classList.add('hidden');
+      analysisResult.classList.remove('hidden');
+
+      localDB.addDiagnosis({
+        type: 'Main Seal Breach',
+        part: 'HYD-S1-R1',
+        confidence: 98,
+        severity: 'Critical',
+        rig: document.getElementById('headerRig').textContent
+      });
+
+      this.showToast('Analysis Complete', 'AI + AR + IoT Fusion: 98.2% confidence. Saved to local DB.');
+    }, 3500);
+  },
+
+  handleUpload(input) {
+    if (input.files && input.files[0]) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        document.getElementById('cameraPlaceholder').classList.add('hidden');
+        document.getElementById('cameraPreview').classList.remove('hidden');
+        document.getElementById('thermalPreview').classList.add('hidden');
+        document.getElementById('previewImage').src = e.target.result;
+        setTimeout(() => document.getElementById('scanOverlay').classList.remove('hidden'), 400);
+        setTimeout(() => {
+          document.getElementById('scanOverlay').classList.add('hidden');
+          document.getElementById('analysisEmpty').classList.add('hidden');
+          document.getElementById('analysisResult').classList.remove('hidden');
+
+          localDB.addDiagnosis({
+            type: 'Uploaded Image Analysis',
+            part: 'Unknown',
+            confidence: 85,
+            severity: 'Warning',
+            rig: document.getElementById('headerRig').textContent
+          });
+
+          this.showToast('Upload Analyzed', 'Image processed with AI + Sensor fusion. Saved to local DB.');
+        }, 2200);
+      };
+      reader.readAsDataURL(input.files[0]);
+    }
+  },
+
+  resetDiagnosis() {
+    document.getElementById('cameraPlaceholder').classList.remove('hidden');
+    document.getElementById('cameraPreview').classList.add('hidden');
+    document.getElementById('thermalPreview').classList.add('hidden');
+    document.getElementById('arOverlay').classList.add('hidden');
+    document.getElementById('analysisEmpty').classList.remove('hidden');
+    document.getElementById('analysisResult').classList.add('hidden');
+  },
+
+  startVoiceNote() {
+    const btn = document.getElementById('voiceBtn');
+    btn.innerHTML = '<i class="fas fa-stop mr-2"></i> إيقاف التسجيل';
+    btn.classList.add('bg-danger/20','text-danger','border-danger');
+    setTimeout(() => {
+      btn.innerHTML = '<i class="fas fa-microphone mr-2"></i> ملاحظة صوتية';
+      btn.classList.remove('bg-danger/20','text-danger','border-danger');
+      this.showToast('Voice Note Saved', 'Audio note attached to diagnosis + transcribed');
+    }, 3000);
+  },
+
+  generateReport() {
+    document.getElementById('reportModal').classList.remove('hidden');
+  },
+
+  closeModal(id) {
+    document.getElementById(id).classList.add('hidden');
+  },
+
+  printReport() {
+    window.print();
+  },
+
+  downloadPDF() {
+    this.showToast('Downloading', 'PDF report with Blockchain hash is being generated...');
+    setTimeout(() => this.showToast('Downloaded', 'RPT-2026-024.pdf saved with digital signature'), 1500);
+  },
+
+  requestPart(partNo) {
+    this.showToast('Urgent Request', `Part ${partNo} request sent to HQ + neighboring rigs`);
+  },
+
+  createPO() {
+    this.showToast('PO Created', 'Purchase Order PO-2026-0892 created + Blockchain logged');
+  },
+
+  initiateCAT4() {
+    this.showToast('CAT 4 Protocol', 'Mandatory inspection + Blockchain audit trail initiated');
+  },
+
+  searchKnowledge() {
+    const query = document.getElementById('knowledgeSearch').value.toLowerCase();
+    document.querySelectorAll('#sopList > div').forEach(item => {
+      item.style.display = item.textContent.toLowerCase().includes(query) ? 'flex' : 'none';
+    });
+  },
+
+  searchDictionary() {
+    const query = document.getElementById('dictSearch').value.toLowerCase();
+    document.querySelectorAll('#dictList > div').forEach(item => {
+      item.style.display = item.textContent.toLowerCase().includes(query) ? 'block' : 'none';
+    });
+  },
+
+  uploadSchematic() {
+    this.showToast('Schematic Uploaded', 'AI analyzing P&ID diagram...');
+    setTimeout(() => this.showToast('Analysis Complete', 'Fault location pinpointed + parts linked'), 2000);
+  },
+
+  checkPPE() {
+    document.getElementById('ppeResult').classList.remove('hidden');
+    this.showToast('PPE Scan Complete', '3/4 verified. Safety boots missing - work halted.');
+  },
+
+  generateJSA() {
+    document.getElementById('jsaResult').classList.remove('hidden');
+    this.showToast('JSA Generated', 'Job Safety Analysis + Blockchain hash created');
+  },
+
+  sendJSA() {
+    this.showToast('JSA Sent', 'Sent to HSE Officer for digital approval');
+  },
+
+  viewReport(type) {
+    document.getElementById('reportModal').classList.remove('hidden');
+  },
+
+  saveSettings(e) {
+    e.preventDefault();
+    const company = document.getElementById('settingCompanyName').value;
+    document.getElementById('headerCompany').textContent = company;
+
+    const setup = localDB.getSetup();
+    setup.company = company;
+    localDB.saveSetup(setup);
+
+    this.showToast('Settings Saved', 'Company profile + White-Label updated + Saved to Local DB');
+  },
+
+  setBrandColor(color) {
+    this.brandColor = color;
+    document.documentElement.style.setProperty('--primary', color);
+    this.showToast('Brand Updated', 'Primary color changed for White-Label');
+  },
+
+  triggerSOS() {
+    document.getElementById('sosModal').classList.remove('hidden');
+  },
+
+  confirmSOS() {
+    this.closeModal('sosModal');
+    this.showToast('SOS SENT', 'Emergency alert dispatched to HQ + HSE + GPS attached');
+  },
+
+  sendChat() {
+    const input = document.getElementById('chatInput');
+    if (!input.value.trim()) return;
+    const chatArea = document.getElementById('chatArea');
+    const bubble = document.createElement('div');
+    bubble.className = 'chat-bubble chat-user fade-in';
+    bubble.innerHTML = `<p class="font-black text-xs text-primary mb-1">You (Field Tech)</p><p class="text-white">${input.value}</p><p class="text-[10px] text-gray-400 mt-1">Just now</p>`;
+    chatArea.appendChild(bubble);
+    chatArea.scrollTop = chatArea.scrollHeight;
+    input.value = '';
+
+    setTimeout(() => {
+      const reply = document.createElement('div');
+      reply.className = 'chat-bubble chat-ai fade-in';
+      reply.innerHTML = `<p class="font-black text-xs text-primary mb-1">HQ Engineer (Dr. Ahmed)</p><p class="text-white">Received. Standing by for your next update.</p><p class="text-[10px] text-gray-400 mt-1">Just now</p>`;
+      chatArea.appendChild(reply);
+      chatArea.scrollTop = chatArea.scrollHeight;
+    }, 1500);
+  },
+
+  trainingAnswer(type) {
+    const feedback = document.getElementById('trainingFeedback');
+    feedback.classList.remove('hidden');
+    if (type === 'correct') {
+      feedback.className = 'mt-4 p-4 rounded-xl bg-success/10 border border-success/30 fade-in';
+      feedback.innerHTML = `<p class="text-success font-black"><i class="fas fa-check-circle mr-2"></i> إجابة صحيحة!</p><p class="text-sm text-gray-400 mt-1">عزل الضغط هو الإجراء الأول والأهم في أي عملية صيانة هيدروليكية. نقاط +50</p>`;
+      this.showToast('Correct!', '+50 points earned');
+    } else {
+      feedback.className = 'mt-4 p-4 rounded-xl bg-danger/10 border border-danger/30 fade-in';
+      feedback.innerHTML = `<p class="text-danger font-black"><i class="fas fa-times-circle mr-2"></i> إجابة خاطئة!</p><p class="text-sm text-gray-400 mt-1">هذا الإجراء خطير جداً. يجب عزل الضغط أولاً.</p>`;
+      this.showToast('Wrong Answer', 'Review safety procedures');
+    }
+  },
+
+  showToast(title, message) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toastTitle').textContent = title;
+    document.getElementById('toastMessage').textContent = message;
+    toast.classList.remove('translate-y-24');
+    setTimeout(() => toast.classList.add('translate-y-24'), 3500);
+  }
+};
+
+window.addEventListener('DOMContentLoaded', () => app.init());
+</script>
+</body>
+</html>

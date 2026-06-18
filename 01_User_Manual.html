@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>RigMaster Pro - دليل المستخدم</title>
+<style>
+body{font-family:'Cairo',sans-serif;max-width:900px;margin:40px auto;padding:20px;line-height:2;background:#f8fafc;color:#1e293b}
+h1{color:#0891b2;border-bottom:3px solid #0891b2;padding-bottom:10px}
+h2{color:#0f172a;margin-top:30px;border-right:4px solid #0891b2;padding-right:12px}
+h3{color:#334155}
+.tip{background:#e0f2fe;border-right:4px solid #0891b2;padding:12px;margin:15px 0;border-radius:8px}
+.warning{background:#fef3c7;border-right:4px solid #f59e0b;padding:12px;margin:15px 0;border-radius:8px}
+.danger{background:#fee2e2;border-right:4px solid #ef4444;padding:12px;margin:15px 0;border-radius:8px}
+.step{background:#f1f5f9;padding:15px;margin:10px 0;border-radius:8px;border:1px solid #cbd5e1}
+img-placeholder{display:block;width:100%;height:200px;background:#e2e8f0;border:2px dashed #94a3b8;border-radius:12px;margin:15px 0;display:flex;align-items:center;justify-content:center;color:#64748b}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{border:1px solid #cbd5e1;padding:10px;text-align:right}
+th{background:#f1f5f9;font-weight:700}
+</style>
+</head>
+<body>
+<h1>📘 دليل المستخدم - RigMaster Pro V3.2</h1>
+<p><strong>الإصدار:</strong> 3.2 | <strong>تاريخ:</strong> 2026-06-18 | <strong>الدعم:</strong> kabodad77@gmail.com</p>
+
+<h2>1. نظرة عامة على المنظومة</h2>
+<p>RigMaster Pro هي منظومة ذكية متكاملة لتشخيص أعطال منصات الحفر النفطية باستخدام الذكاء الاصطناعي البصري والواقع المعزز والمستشعرات الحية. تعمل في بيئات العمل القاسية (صحراء، بحر، ضغط عالي) بدون إنترنت.</p>
+
+<div class="tip">
+<strong>💡 مميزة رئيسية:</strong> المنظومة تعمل بكفاءة في ضوء الشمس المباشر بفضل وضع Outdoor Mode (تباين عالي، ألوان مشبعة، خطوط سميكة).
+</div>
+
+<h2>2. متطلبات التشغيل</h2>
+<table>
+<tr><th>المتطلب</th><th>المواصفة</th></tr>
+<tr><td>المتصفح</td><td>Chrome 90+, Safari 14+, Edge 90+</td></tr>
+<tr><td>الجهاز</td><td>تابلت صناعي ( rugged tablet ) أو لابتوب</td></tr>
+<tr><td>الكاميرا</td><td>دقة 8MP على الأقل (للتشخيص البصري)</td></tr>
+<tr><td>التخزين</td><td>500MB مساحة فارغة (للقاعدة المحلية)</td></tr>
+<tr><td>الإنترنت</td><td>اختياري (للمزامنة فقط، العمل Offline متاح)</td></tr>
+</table>
+
+<h2>3. الخطوة الأولى: إعداد الشركة</h2>
+<div class="step">
+<strong>الخطوة 1:</strong> افتح الملف RigMaster_Pro_V3.2.html في المتصفح.<br>
+<strong>الخطوة 2:</strong> اختر اللغة (العربية أو English).<br>
+<strong>الخطوة 3:</strong> أدخل بيانات الشركة في النموذج:
+<ul>
+<li>اسم الشركة</li>
+<li>معرف المنصة (Rig ID)</li>
+<li>عدد الحفارات</li>
+<li>العنوان</li>
+<li>أرقام الاتصال بالأقسام (الصيانة، المحاسبة، الإسعاف، الطوارئ، المطبخ، السيفتي، التأمين، اللوجيستيك، الدعم الفني)</li>
+<li>التخصص (حفر اتجاهي، بحري، صيانة...)</li>
+<li>الدور الوظيفي</li>
+</ul>
+<strong>الخطوة 4:</strong> اضغط "تشغيل المنظومة وحفظ البيانات".
+</div>
+
+<div class="warning">
+<strong>⚠️ ملاحظة:</strong> البيانات تُحفظ تلقائياً في قاعدة بيانات محلية (IndexedDB) على الجهاز. لا تُحذف بيانات المتصفح إذا كنت تريد الاحتفاظ بها.
+</div>
+
+<h2>4. التشخيص البصري الذكي (AI Diagnosis)</h2>
+<div class="step">
+<strong>الخطوة 1:</strong> من القائمة الجانبية، اختر "التشخيص الذكي + AR".<br>
+<strong>الخطوة 2:</strong> اختر وضع الكاميرا:
+<ul>
+<li><strong>RGB:</strong> الصورة الطبيعية للقطعة.</li>
+<li><strong>Thermal:</strong> الرؤية الحرارية (Infrared) لاكتشاف الحرارة الزائدة.</li>
+<li><strong>AR:</strong> الواقع المعزز مع بيانات حية.</li>
+</ul>
+<strong>الخطوة 3:</strong> اضغط "التقاط" أو "رفع" لتحميل صورة.<br>
+<strong>الخطوة 4:</strong> انتظر 3-5 ثوانٍ حتى يكتمل التحليل.<br>
+<strong>الخطوة 5:</strong> اقرأ النتائج: العطل المكتشف، نسبة الثقة، الخطورة، السبب الجذري، الخطوات المقترحة.
+</div>
+
+<div class="tip">
+<strong>💡 نصيحة:</strong> في بيئة العمل المشمسة، استخدم وضع Outdoor Mode تلقائياً (يتم تفعيله عند سطوع الشاشة العالي). الخطوط والنصوص ستكون واضحة جداً.
+</div>
+
+<h2>5. وحدة الحلول والتنبؤ (Advisor)</h2>
+<p>بعد اكتمال التشخيص، انتقل لوحدة Advisor لترى:</p>
+<ul>
+<li>خطوات الحل المفصلة مع ETA (الوقت المقدر)</li>
+<li><strong>مقياس تكلفة التوقف الفوري:</strong> يحسب خسارتك المالية إذا لم تُصلح العطل فوراً ($12,500/ساعة)</li>
+<li>القطع المطلوبة وتوفرها في المخزن</li>
+<li>تنبيه CAT 4 (إذا كان العطل إلزامياً)</li>
+</ul>
+
+<h2>6. التوأم الرقمي 3D (Digital Twin)</h2>
+<p>يعرض نموذجاً ثلاثياً لمنصة الحفر مع حالة المعدات لحظياً:</p>
+<ul>
+<li>الأخضر = طبيعي</li>
+<li>الأصفر = تحذير</li>
+<li>الأحمر = عطل حرج</li>
+</ul>
+
+<h2>7. مستشعرات IoT</h2>
+<p>تعرض قراءات حية من:</p>
+<ul>
+<li>Vibration (الاهتزاز)</li>
+<li>Temperature (الحرارة)</li>
+<li>Pressure (الضغط)</li>
+<li>Acoustic Emission (الانبعاث الصوتي)</li>
+</ul>
+
+<h2>8. السلامة والامتثال (HSE)</h2>
+<div class="step">
+<strong>فحص PPE:</strong> استخدم الكاميرا للتحقق من ارتداء معدات الحماية (خوذة، نظارات، قفازات، حذاء).<br>
+<strong>JSA:</strong> مولد تحليل مخاطر العمل الآمن. يُنشئ تقريراً رقمياً + Blockchain Hash.<br>
+<strong>Blockchain:</strong> كل إجراء CAT 4 أو JSA يتم توثيقه رقمياً وغير قابل للتعديل.
+</div>
+
+<h2>9. التعاون المباشر</h2>
+<p>دردشة لحظية بين فني الميدان ومهندس المقر الرئيسي (HQ). يمكن إرفاق:</p>
+<ul>
+<li>صور التشخيص</li>
+<li>تقارير PDF</li>
+<li>ملاحظات صوتية</li>
+</ul>
+
+<h2>10. الطباعة والتقارير</h2>
+<div class="step">
+<strong>الخطوة 1:</strong> افتح أي تقرير.<br>
+<strong>الخطوة 2:</strong> اضغط زر "طباعة / Print".<br>
+<strong>الخطوة 3:</strong> اختر الطابعة (موصى بها: طابعة حرارية صناعية أو PDF).<br>
+<strong>الخطوة 4:</strong> للتحميل PDF، اضغط "تحميل PDF".
+</div>
+
+<h2>11. وضع Offline (العمل بدون إنترنت)</h2>
+<div class="warning">
+<strong>⚠️ مهم:</strong> عند فقدان الاتصال، اضغط على زر "Online" في الهيدر لتحويله إلى "Offline". سيتم تفعيل Edge AI والقاعدة المحلية. جميع البيانات تُحفظ محلياً وتُزامن تلقائياً عند العودة للإنترنت.
+</div>
+
+<h2>12. SOS الطوارئ</h2>
+<p>زر أحمر في الهيدر أو في الواجهة الرئيسية. عند الضغط:</p>
+<ol>
+<li>يتم إرسال إشعار فوري لجميع المسؤولين</li>
+<li>يرفق GPS الموقع</li>
+<li>يرفق آخر صورة تشخيص</li>
+<li>يرسل للطوارئ، السيفتي، والمقر الرئيسي</li>
+</ol>
+
+<div class="danger">
+<strong>🚨 تحذير:</strong> لا تستخدم زر SOS إلا في حالات الطوارئ الفعلية. الاستخدام الخاطئ قد يؤدي إلى إجراءات تأديبية.
+</div>
+
+<h2>13. حل المشاكل الشائعة</h2>
+<table>
+<tr><th>المشكلة</th><th>الحل</th></tr>
+<tr><td>الخطوط غير واضحة في الشمس</td><td>تأكد من تفعيل Outdoor Mode (تباين عالي تلقائي)</td></tr>
+<tr><td>الكاميرا لا تعمل</td><td>اسمح للمتصفح بالوصول للكاميرا في الإعدادات</td></tr>
+<tr><td>البيانات لم تُحفظ</td><td>لا تُحذف بيانات التخزين المحلي (localStorage) للمتصفح</td></tr>
+<tr><td>التطبيق بطيء</td><td>أغلق التطبيقات الأخرى. يحتاج 4GB RAM على الأقل</td></tr>
+<tr><td>لا يمكن الطباعة</td><td>تأكد من توصيل الطابعة أو استخدم "تحميل PDF"</td></tr>
+</table>
+
+<h2>14. التواصل والدعم</h2>
+<p><strong>البريد:</strong> kabodad77@gmail.com<br>
+<strong>الهاتف:</strong> 00218917674944<br>
+<strong>الموقع:</strong> Black & White Drilling Solutions</p>
+
+<p style="text-align:center;margin-top:40px;color:#64748b">© 2026 Black & White. جميع الحقوق محفوظة.</p>
+</body>
+</html>
