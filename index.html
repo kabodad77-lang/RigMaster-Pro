@@ -52,7 +52,7 @@ body{background:#000;color:#fff;overflow-x:hidden;}
 .module-card:hover{transform:translateY(-6px);border-color:rgba(0,212,255,0.6);box-shadow:0 10px 30px -8px rgba(0,212,255,0.3)}
 .part-item{transition:all 0.2s}
 .part-item:hover{background:rgba(0,212,255,0.15);transform:translateX(4px)}
-input,textarea,select{background:rgba(10,10,10,0.9)!important;border:2px solid rgba(0,212,255,0.4)!important;color:#fff!important;border-radius:0.5rem!important;font-size:1rem!important}
+input,textarea,select{background:rgba(10,10,10,0.9)!important;border:2px solid rgba(0,212,255,0.4)!important;color:#fff!important;border-radius:0.5rem!important;font-size:1rem!important;padding:0.5rem 1rem!important}
 input:focus,textarea:focus,select:focus{border-color:#00d4ff!important;box-shadow:0 0 0 4px rgba(0,212,255,0.25)!important;outline:none!important}
 .chat-bubble{max-width:82%;padding:14px 18px;border-radius:18px;margin-bottom:8px;font-size:1rem;font-weight:500}
 .chat-user{background:rgba(0,212,255,0.2);border:2px solid rgba(0,212,255,0.4);align-self:flex-end;border-bottom-right-radius:4px}
@@ -109,8 +109,8 @@ input:focus,textarea:focus,select:focus{border-color:#00d4ff!important;box-shado
 </div>
 
 <!-- LOGIN / SETUP -->
-<div id="loginScreen" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black p-4 overflow-y-auto">
-  <div class="glass-strong rounded-2xl p-8 w-full max-w-4xl neon-border my-8">
+<div id="loginScreen" class="hidden fixed inset-0 z-50 bg-black p-4 overflow-y-auto">
+  <div class="glass-strong rounded-2xl p-8 w-full max-w-4xl neon-border mx-auto my-4">
     <div class="text-center mb-8">
       <div class="w-20 h-20 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center mx-auto mb-4 shadow-lg shadow-primary/40">
         <i class="fas fa-hard-hat text-3xl text-black"></i>
@@ -118,7 +118,7 @@ input:focus,textarea:focus,select:focus{border-color:#00d4ff!important;box-shado
       <h2 class="text-3xl font-black" data-key="company_setup">إعداد المنظومة</h2>
       <p class="text-gray-400 mt-2" data-key="setup_desc">أدخل بيانات منصة الحفر والشركة لبدء التشخيص الذكي</p>
     </div>
-    <form onsubmit="app.completeSetup(event)" class="space-y-5">
+    <form onsubmit="app.completeSetup(event)" class="space-y-4">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
           <label class="block text-sm mb-2 text-gray-400 font-bold" data-key="company_name">اسم الشركة</label>
